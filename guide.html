@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-fhjPwD3/3BmShRwT0KwZeYVKrV2wexod1czCHDMfPmo='; script-src 'sha256-vjxKdcb1VQv6DHUUiqhoUYRG6/vzMKgYDX/rSsYlxLk='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>HEYEL(헤이엘) 사용 안내서 · Discord 봇 기능과 명령어</title>
+<meta name="description" content="디스코드 봇 헤이엘의 회원용 사용법과 서버 운영 가이드. 가입, 출석, 포인트 상점, 게임 소식, 임시 음성방, 챗봇과 전체 명령어를 찾아보세요.">
+<meta property="og:title" content="HEYEL(헤이엘) 사용 안내서">
+<meta property="og:description" content="가입부터 서버 설정까지, 필요한 기능과 명령어를 검색해 보세요.">
+<style>:root {
+  color-scheme:light;--bg:#fff;--title:#121d35;--text:#384761;--muted:#60708c;--line:#e3e8f1;
+  --brand:#4255cc;--tint:#eef1ff;--wash:#f6f8fc;--ok:#08705d;--sea:#e9f8f4;--warn:#994609;--warm:#fff5e9;
+  --width:1120px;--scroll:69px
+}
+:root[data-theme=dark] {
+  color-scheme:dark;--bg:#101726;--title:#f3f5fc;--text:#d7deed;--muted:#a4b3cd;--line:#2a384f;
+  --brand:#abb7ff;--tint:#222f59;--wash:#182235;--ok:#83e2d0;--sea:#163634;--warn:#ffcb96;--warm:#382b24
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--scroll);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","NanumGothic",system-ui,sans-serif;letter-spacing:-.022em;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit;letter-spacing:inherit}
+button,summary{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{text-decoration:none;color:inherit}
+a,button,input,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #8498ff;outline-offset:3px;border-radius:5px}
+[tabindex="-1"]:focus{outline:0}
+[hidden],html:not(.js) .onlyjs,.js #reader[hidden],.js #commands[hidden]{display:none!important}
+h1,h2,h3,h4,p,ol,ul,dl,dt,dd{margin:0;padding:0}
+h1,h2,h3,h4,dt,strong{color:var(--title);font-weight:750;line-height:1.45;letter-spacing:-.04em}
+ul,ol{list-style:none}
+.icon{display:inline-block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;color:var(--muted);flex:none}
+.icon-btn:hover{color:var(--brand);background:var(--wash)}
+.wrap{width:min(var(--width),calc(100% - 80px));margin:0 auto}
+.skip{position:absolute;left:12px;top:-100px;background:var(--bg);padding:10px 16px;z-index:90}
+.skip:focus{top:12px}
+header{background:var(--bg)}
+.bar,.brand,.bar nav,.tabs,.tabs nav,.tabs a,.shortcuts,.search,.heading,.bottom,.bottom a,.filters,.more,.side-link,.tag,.result-item,.cmdintro,.related{display:flex;align-items:center}
+.bar{height:72px;gap:28px}
+.brand{font:900 23px/1.1 Arial,system-ui,sans-serif;letter-spacing:-.055em;color:var(--title);gap:9px}
+.bar nav{margin-left:auto;gap:34px;color:var(--muted);font-size:15px;font-weight:600}
+.bar nav a{padding:8px 0}
+.bar nav a[aria-current],.bar nav a:hover,.bottom a:hover{color:var(--brand)}
+.bar nav a[aria-current]{font-weight:800}
+.bar .icon-btn{border-radius:50%;border:1px solid var(--line)}
+.hero{position:relative;background:radial-gradient(ellipse 65% 180% at 80% 110%,#4444a7 0,transparent 72%),linear-gradient(112deg,#111f45 5%,#1d2c6d 56%,#2d3889);color:#fff;overflow:hidden}
+.hero:before{content:"";inset:0;position:absolute;background:radial-gradient(circle,#fff4 .85px,transparent .95px) 50% 50%/24px 24px;mask-image:linear-gradient(90deg,transparent 24%,#0007 65%,#0003)}
+.banner{position:relative;display:flex;align-items:center;min-height:306px}
+.intro{isolation:isolate;z-index:1;padding:40px 0 37px;width:min(55%,560px)}
+h1{color:#fff;font-size:clamp(37px,3.45vw,48px);line-height:1.28;font-weight:800;letter-spacing:-.057em}
+.intro p{margin:10px 0 23px;color:#dce5fc;line-height:1.55;font-size:17px;letter-spacing:-.027em}
+.search{padding:0 14px 0 19px;gap:12px;background:white;border-radius:13px;height:56px;color:#55657e;box-shadow:0 4px 18px #0a0f312e}
+.search>.icon{width:23px;height:23px;stroke-width:2}
+.search input{padding:0;background:none;outline:none;border:0;flex:1;min-width:0;height:100%;font-size:16px;color:#152643}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#697790;opacity:1}
+.search:focus-within{box-shadow:0 0 0 4px #a6baff70,0 4px 18px #10163030}
+.search kbd{font:600 14px/25px monospace;border:1px solid #d7dfeb;border-radius:6px;color:#697892;background:#f7f9fd;width:26px;text-align:center}
+.search .icon-btn{color:#5d6890}
+.search .icon-btn:hover{background:#e9eeff}
+.shortcuts{margin-top:14px;gap:8px;font-size:13px;flex-wrap:wrap;color:#eef1ff}
+.shortcuts span{color:#c5ceef;margin-right:4px}
+.shortcuts a{padding:3px 12px;border:1px solid #bbcaff4d;border-radius:40px;background:#ffffff0c;line-height:1.6}
+.shortcuts a:hover,.shortcuts a:focus-visible{color:white;background:#ffffff27}
+.mascots{pointer-events:none;position:absolute;width:43%;right:-3px;top:50%;transform:translateY(-50%);overflow:visible}
+.tabbar{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{justify-content:space-between;min-height:68px}
+.tabs nav{gap:36px;align-self:stretch}
+.tabs a{position:relative;gap:9px;font-weight:670;font-size:16px;color:var(--muted);padding:0 2px;height:100%}
+.tabs a:hover,.tabs a[aria-current]{color:var(--brand)}
+.tabs a[aria-current]:after{position:absolute;content:"";height:3px;bottom:-1px;left:0;right:0;border-radius:5px 5px 0 0;background:var(--brand)}
+.total{font:650 12px/20px system-ui,sans-serif;letter-spacing:0;background:var(--tint);color:var(--brand);padding:0 7px;border-radius:6px}
+.stamp{margin-left:auto;color:var(--muted);font-size:13px;letter-spacing:0}
+#search-go{display:none}
+.scrolled #search-go{display:inline-flex;margin-left:14px}
+.content{padding:44px 0 86px;min-height:50vh}
+#reader{display:grid;grid-template-columns:245px minmax(0,1fr);gap:52px}
+aside{align-self:start}
+.js aside{position:sticky;top:102px;max-height:calc(100vh - 120px);overflow:auto}
+.toc-toggle{display:none}
+#chapters{display:grid;gap:28px}
+.side-title{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 12px 14px}
+.side-link{gap:13px;padding:12px 14px;margin-top:4px;border-radius:10px;color:var(--text);font-size:15px;line-height:1.5;font-weight:550}
+.side-link .icon{width:19px;height:19px;color:var(--muted)}
+.side-link:hover{background:var(--wash);color:var(--brand)}
+.side-link[aria-current]{background:var(--tint);font-weight:750;color:var(--brand)}
+.side-link[aria-current] .icon{color:inherit}
+.side-link[aria-current]:after{content:"";width:6px;height:6px;background:currentColor;margin-left:auto;border-radius:50%}
+.articles{border-left:1px solid var(--line);padding-left:48px;min-width:0}
+article+article{margin-top:60px;border-top:1px solid var(--line);padding-top:36px}
+.js article+article{margin-top:0;border-top:0;padding-top:0}
+.heading{justify-content:space-between;gap:18px}
+h2{font-size:clamp(25px,2.4vw,32px);line-height:1.35;letter-spacing:-.054em;font-weight:800}
+.lead{margin-top:11px;color:var(--muted);line-height:1.65;font-size:16px}
+.share{border:1px solid var(--line);border-radius:9px}
+.route{display:flex;align-items:stretch;gap:10px;margin:25px 0 34px}
+.route li{flex:1;display:flex;align-items:center;position:relative;justify-content:center;text-align:center;color:var(--brand);background:var(--tint);font-weight:700;font-size:15px;padding:13px 5px;border-radius:9px}
+.route li+li{margin-left:12px}
+.route li .icon{position:absolute;right:-20px;width:16px;color:var(--muted)}
+.block{margin-top:34px}
+h3{font-size:21px;margin-bottom:16px}
+.steps li{position:relative;padding:0 0 25px 43px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{position:absolute;content:attr(data-number);top:0;left:0;width:28px;height:28px;text-align:center;font:700 14px/28px system-ui,sans-serif;border-radius:50%;background:#4a5fdb;color:#fff}
+.steps li:not(:last-child):after{content:"";position:absolute;top:31px;bottom:4px;left:13px;width:1.5px;background:var(--line)}
+h4{font-size:17px;line-height:1.58}
+.steps p{margin-top:5px}
+.steps p,.info dd,.callout p{font-size:15.5px;line-height:1.82}
+.info{border-block:1px solid var(--line)}
+.info>div{display:grid;grid-template-columns:minmax(135px,27%) minmax(0,1fr);align-items:baseline;gap:16px;padding:17px 6px}
+.info>div+div,.fields>div+div{border-top:1px solid var(--line)}
+dt{font-size:15.5px}
+.cmdref{color:var(--brand);font-size:.96em;font-weight:700;letter-spacing:-.025em;display:inline;padding:.12em .35em;background:var(--tint);border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cmdref:hover{text-decoration:underline;text-underline-offset:.2em}
+.callout{margin-top:24px;border-radius:13px;display:flex;align-items:flex-start;gap:13px;background:var(--wash);padding:22px 23px;--accent:var(--brand)}
+.callout>.icon{margin-top:2px;color:var(--accent);width:21px;height:21px}
+.callout h3{margin:0 0 6px;color:var(--accent);font-size:17px}
+.callout.warn{background:var(--warm);--accent:var(--warn)}
+.callout.ok{background:var(--sea);--accent:var(--ok)}
+.callout .more{color:var(--accent)}
+.more{font-weight:700;gap:4px;width:fit-content;color:var(--brand);font-size:14px;margin-top:10px}
+.more:hover{text-decoration:underline}
+.more .icon,.bottom .icon{height:16px;width:16px}
+.related{gap:12px;flex-wrap:wrap;margin-top:20px}
+.related a{display:flex;align-items:center;gap:9px;font-weight:650;background:var(--tint);color:var(--brand);padding:10px 14px;border-radius:10px}
+.adjacent{display:flex;gap:20px;justify-content:space-between;align-items:center;margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+.adjacent a:last-child{margin-left:auto;text-align:right;justify-content:flex-end}
+.adjacent a{font-weight:700;font-size:15px;color:var(--brand);display:flex;align-items:center;gap:6px}
+.adjacent small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.adjacent a:hover{color:var(--title)}
+#commands{margin-top:45px}
+.js #commands{margin-top:0}
+.filters{gap:10px;flex-wrap:wrap;margin:24px 0}
+.filters button{border:1px solid var(--line);padding:7px 15px;border-radius:30px;color:var(--text);font-weight:650;font-size:14px}
+.filters b{margin-left:3px;font-size:13px}
+.filters [aria-pressed=true]{background:#4056cc;border-color:#4056cc;color:white}
+.filters button[aria-pressed=false]:hover{border-color:var(--brand);color:var(--brand)}
+.entry{display:flex;align-items:flex-start;border-top:1px solid var(--line)}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.entry:hover,.entry:has(details[open]){background:var(--wash)}
+.entry>button{margin:13px 10px 0 4px}
+.entry details{flex:1;min-width:0}
+.entry summary{display:flex;align-items:center;gap:20px;padding:17px 12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+.entry summary>.icon{margin-left:auto;color:var(--muted);width:17px}
+.entry details[open] summary>.icon{transform:rotate(180deg)}
+.cmdintro{gap:14px;flex:1}
+.tag{font-size:12px;flex:none;justify-content:center;color:var(--ok);background:var(--sea);border-radius:7px;width:59px;height:26px;font-weight:700}
+.tag.member{color:var(--brand);background:var(--tint)}
+.tag.settings{color:var(--warn);background:var(--warm)}
+.cmdintro strong{width:209px;font-size:16px}
+.cmdintro .desc{font-size:14.5px;flex:1}
+.fields{padding:2px 0}
+.fields>div{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:10px 0;font-size:14px}
+.fields dt{font-size:14px;align-self:center}
+.fields span{font-weight:550;color:var(--muted);font-size:12px;margin-left:9px}
+.fields .required{color:var(--warn)}
+.cmd-body{padding:0 15px 20px 85px;font-size:14.5px}
+#results h3{margin:28px 0 13px;font-size:18px}
+#summary{margin-top:6px;color:var(--muted);font-size:15px}
+#cancel{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+#matches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.result-item{padding:14px 16px;gap:12px;border:1px solid var(--line);border-radius:12px}
+.result-item:hover{border-color:var(--brand)}
+.result-item strong{font-size:15px}
+.result-item .icon{margin-left:auto;color:var(--muted);width:16px}
+#empty{padding:44px 0;text-align:center}
+#empty>.icon{width:31px;height:31px;color:var(--muted)}
+#empty .more{margin:13px auto}
+#empty h3{margin-top:10px}
+#results:not([hidden])~#commands{margin-top:24px}
+#results:not([hidden])~#commands .lead,#results:not([hidden])~#commands .filters{display:none}
+#results:not([hidden])~#commands h2{font-size:18px;margin-bottom:15px}
+footer{border-top:1px solid var(--line);background:var(--wash)}
+.bottom{padding:26px 0;gap:24px;font-size:13.5px;color:var(--muted)}
+.bottom span{margin-right:auto}
+.bottom a{gap:6px}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:10px 23px;border-radius:12px;background:#1b2d4c;box-shadow:0 4px 20px #101e3540;color:white;font-weight:550;font-size:14px;z-index:20}
+.toast:empty{display:none}
+
+@media(max-width:1050px){
+ .wrap{width:calc(100% - 60px)}
+ #reader{grid-template-columns:209px minmax(0,1fr);gap:28px}
+ .articles{padding-left:29px}
+ .intro{width:61%}
+ .intro p{font-size:16px}
+ .mascots{width:40%;right:-5px}
+ .side-link{gap:9px;font-size:14px;padding:11px 10px}
+ .cmdintro strong{width:182px}
+ .cmdintro .desc{font-size:14px}
+ .info>div{grid-template-columns:152px 1fr;gap:12px}
+ .info dt{font-size:15px}
+ .route li{font-size:13.5px}
+}
+@media(max-width:810px){
+ .wrap{width:calc(100% - 42px)}
+ .banner{min-height:273px}
+ .mascots{width:38%;right:-10px}
+ .tabs nav{gap:24px}
+ .tabs a{font-size:15px;gap:7px}
+ .stamp{display:none}
+ .scrolled #search-go{margin-left:auto}
+ .bar{height:64px;gap:18px}
+ .bar nav{gap:21px;font-size:14px}
+ .brand{font-size:20px;gap:6px}
+ .brand svg{width:30px}
+ .content{padding:24px 0 58px}
+ #reader{display:block}
+ .js aside{position:static;max-height:none;overflow:visible}
+ .articles{border:0;padding:0;margin-top:23px}
+ .toc-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:650;color:var(--brand);background:var(--wash)}
+ .toc-toggle .icon:last-child{margin-left:auto}
+ .toc-toggle[aria-expanded=true] .icon:last-child{transform:rotate(180deg)}
+ .js .toc-toggle[aria-expanded=false]+#chapters{display:none}
+ #chapters{border:1px solid var(--line);margin-top:6px;border-radius:10px;padding:7px}
+ .side-title{display:none}
+ .side-link{margin-top:0}
+ .cmdintro{display:grid;grid-template-columns:auto 1fr;gap:5px 11px}
+ .cmdintro strong{width:auto}
+ .cmdintro .desc{grid-column:1/-1}
+ .cmd-body{padding-left:12px}
+ .entry summary{gap:9px}
+ .entry>button{margin-right:3px}
+ .bottom{gap:17px;flex-wrap:wrap}
+ .fields>div{grid-template-columns:146px 1fr}
+}
+@media(max-width:620px){
+ :root{--scroll:57px}
+ .wrap{width:calc(100% - 36px)}
+ .bar{gap:10px;height:58px}
+ .bar nav{font-size:13px;gap:16px}
+ .bar nav a[aria-current]{display:none}
+ .bar .icon-btn{width:32px;height:32px}
+ .brand{font-size:18.5px}
+ .brand svg{width:28px}
+ .banner{min-height:0}
+ .intro{padding:30px 0 24px;width:100%}
+ h1{font-size:clamp(25px,6.5vw,34px)}
+ .intro p{margin:8px 0 19px;font-size:14px;width:65%;max-width:250px}
+ .mascots{width:40%;max-width:170px;top:63px;right:-9px}
+ .search{height:49px;border-radius:11px;padding:0 10px 0 14px;gap:10px}
+ .search>.icon{width:20px}
+ .search kbd{display:none}
+ .shortcuts{gap:6px;margin-top:13px;font-size:12px}
+ .shortcuts a{padding:4px 10px}
+ .tabs{min-height:56px}
+ .tabs nav{gap:clamp(10px,4vw,24px)}
+ .tabs a{font-size:14px;gap:5px;letter-spacing:-.038em}
+ .tabs .icon{width:16px}
+ #search-go{width:27px}
+ #search-go .icon{width:18px}
+ .total{padding:0 5px;font-size:11px}
+ .heading{gap:10px}
+ .heading h2,h2{font-size:23px}
+ .lead{font-size:15px}
+ .route{gap:5px;margin:21px 0 28px}
+ .route li{font-size:12.5px;padding:12px 2px;line-height:1.5}
+ .route li+li{margin-left:7px}
+ .route li .icon{width:12px;right:-12px}
+ .block{margin-top:27px}
+ h3{font-size:18px}
+ h4{font-size:16px}
+ .steps li{padding-left:36px}
+ .steps li:before{line-height:25px;width:25px;height:25px;font-size:13px}
+ .steps li:not(:last-child):after{left:12px;top:28px}
+ .steps p,.info dd,.callout p{font-size:15px}
+ .info>div{display:block;padding:14px 2px}
+ .info dt{font-size:16px;margin-bottom:6px}
+ .callout{padding:17px 16px;gap:9px}
+ .callout h3{font-size:16px}
+ .callout>.icon{width:18px;height:18px}
+ .related{gap:7px}
+ .related a{font-size:13.5px;padding:10px 12px;gap:4px}
+ .related .icon{width:16px}
+ .adjacent{gap:10px}
+ .adjacent a{font-size:14px}
+ .adjacent .icon{width:15px}
+ .filters{gap:6px;margin:18px 0}
+ .filters button{padding:6px 11px;font-size:13px}
+ .filters b{font-size:11px;margin-left:1px}
+ .cmdintro{gap:7px 9px}
+ .cmdintro strong{font-size:15px}
+ .cmdintro .desc{font-size:13.5px;line-height:1.65}
+ .tag{font-size:11px;height:22px;width:47px}
+ .entry summary{padding:14px 0 14px 3px}
+ .entry>button{margin:6px 0 0 1px;width:32px}
+ .entry .icon{width:17px}
+ .cmd-body{padding:1px 0 20px 6px}
+ .fields>div{grid-template-columns:1fr;gap:5px}
+ #matches{grid-template-columns:1fr}
+ .bottom{font-size:12.5px;gap:10px 17px}
+ .bottom span{width:100%}
+ #up{margin-left:auto}
+}
+@media(max-width:440px){
+ .tabs nav .icon{display:none}
+ .bar nav{gap:13px;font-size:12.5px}
+ .intro p{max-width:205px}
+ .mascots{top:65px;right:-11px}
+ .filters button{padding:6px 9px}
+}
+@media(max-width:370px){
+ .wrap{width:calc(100% - 28px)}
+ .mascots{width:36%;right:-8px}
+ h1{font-size:23px}
+ .bar{gap:8px}
+ .bar nav{gap:10px;font-size:12px}
+ .brand{font-size:16px;gap:4px}
+ .brand svg{width:23px}
+ .tabs nav{gap:10px}
+ .tabs a{font-size:13px}
+ .filters button{font-size:12px;padding:6px 9px}
+ .filters b{display:none}
+ .shortcuts span{display:none}
+ .route li{font-size:12px}
+ .heading h2{font-size:21px}
+}
+@media print{
+ :root[data-theme]{--bg:#fff;--title:#101820;--text:#1e2a37;--brand:#253d8e;--muted:#435171;--tint:#edf1fa;--line:#dce3ee;--wash:#eff3fa;--ok:#075343;--sea:#f1fcf9;--warm:#fff5ea;--warn:#7d3b17}
+ .bar,.mascots,.tabbar,.onlyjs,aside,.adjacent,.bottom,.toast,.cmd-body,#results{display:none!important}
+ .hero{background:none;color:var(--title)}
+ h1,.intro p{color:var(--title)}
+ .intro{width:100%;padding:0}
+ .banner{min-height:0}
+ .wrap{width:100%}
+ .content{padding:0}
+ .articles{border:0;padding:0}
+ .js #reader[hidden],#reader,.articles article[hidden],.js #commands[hidden]{display:block!important}
+ .js article+article,#commands{break-before:page}
+ .entry[hidden]{display:flex!important}
+ .entry,.steps li,.info>div,.callout{break-inside:avoid}
+ h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<a href="#content" class="skip">본문 바로가기</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="guide.html" class="brand" aria-label="HEYEL 사용 안내 첫 화면">
+      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36">
+        <path fill="#5365ed" d="M2 14C2 6 8 3 18 3s16 4 16 13-6 13-17 13l-8 6v-7Q2 26 2 16Z"/>
+        <rect x="11" y="11" rx="2" width="4" height="10" fill="white"/>
+        <rect x="21" y="11" rx="2" width="4" height="10" fill="white"/>
+      </svg>HEYEL
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a aria-current="page" href="guide.html">사용 안내</a>
+      <a href="index.html">이용약관</a>
+      <a href="privacy.html">개인정보 처리방침</a>
+    </nav>
+    <button class="icon-btn onlyjs" type="button" id="theme" aria-label="어두운 화면으로 전환" title="어두운 화면으로 전환"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap banner">
+      <div class="intro">
+        <h1>헤이엘 사용 안내서</h1>
+        <p>서버 가입부터 운영까지, 필요한 기능과 명령어를 찾아보세요.</p>
+        <div class="search onlyjs" role="search"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0 M15.5 15.5 21 21"/></svg>
+          <input type="search" id="query" autocomplete="off" placeholder="기능 또는 명령어 검색" maxlength="100" spellcheck="false" aria-label="기능 또는 명령어 검색" aria-controls="results commands">
+          <kbd aria-hidden="true">/</kbd>
+          <button class="icon-btn" id="clear" type="button" aria-label="검색어 지우기" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div class="shortcuts onlyjs"><span>빠른 이동</span><a href="#attendance">출석</a><a href="#party">음성방</a><a href="#chat">챗봇</a><a href="#setup">서버 설정</a></div>
+      </div>
+      <svg class="mascots" viewBox="0 0 480 300" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="iris" x1="0" y1="0" x2=".7" y2="1">
+   <stop stop-color="#fff"/><stop offset=".3" stop-color="#e8edff"/><stop offset=".8" stop-color="#bdc5ff"/><stop offset="1" stop-color="#9aa6ff"/>
+  </linearGradient>
+  <linearGradient id="mint" x1=".15" y1="0" x2="1" y2="1">
+   <stop stop-color="#c1fff6"/><stop offset=".38" stop-color="#75efd8"/><stop offset="1" stop-color="#32c4bb"/>
+  </linearGradient>
+  <linearGradient id="eye" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#39457e"/><stop offset="1" stop-color="#10183c"/></linearGradient>
+  <linearGradient id="orbit" x1="0" y1="1" x2="1" y2="0">
+   <stop stop-color="#b6baff" stop-opacity="0"/><stop offset=".48" stop-color="#f1f1ff" stop-opacity=".5"/><stop offset="1" stop-color="#b6baff" stop-opacity=".3"/>
+  </linearGradient>
+  <path id="bubble" d="M12 77C12 24 42 7 108 7h12c69 0 99 24 99 78 0 53-29 78-101 78H94l-47 31c-6 4-11 1-10-6l6-39C20 136 12 115 12 88Z"/>
+  <path id="glint" d="M0-15Q2-2 14 0 2 2 0 15-2 2-14 0-2-2 0-15Z"/>
+  <g id="eyes">
+   <rect x="0" y="0" width="23" height="51" rx="11.5" fill="url(#eye)"/>
+   <rect x="61" y="0" width="23" height="51" rx="11.5" fill="url(#eye)"/>
+   <g fill="white" opacity=".37"><ellipse cx="8" cy="10" rx="3.2" ry="5"/><ellipse cx="69" cy="10" rx="3.2" ry="5"/></g>
+  </g>
+ </defs>
+ <g transform="rotate(-20 240 150)" stroke="url(#orbit)">
+  <ellipse cx="242" cy="158" rx="232" ry="90" stroke-dasharray="3 6"/>
+  <ellipse cx="242" cy="158" rx="207" ry="76" stroke-width="1.3"/>
+ </g>
+ <circle cx="74" cy="177" r="4.6" fill="#a8a7ff"/>
+ <circle cx="354" cy="232" r="3.5" fill="#84f7ee"/>
+ <circle cx="447" cy="95" r="4" fill="#d4daff"/>
+ <circle cx="222" cy="49" r="2.8" fill="#a3bbff"/>
+ <g transform="translate(194 34) rotate(10 116 84)">
+  <use href="#bubble" y="11" fill="#151454" opacity=".34"/>
+  <use href="#bubble" y="7" fill="#7982e5"/>
+  <use href="#bubble" fill="url(#iris)" stroke="#f6f8ff" stroke-width="2"/>
+  <path d="M29 56Q41 20 101 20" stroke="white" stroke-width="7" stroke-linecap="round" opacity=".76"/>
+  <use href="#eyes" x="68" y="59"/>
+  <g stroke="#f69fb8" stroke-width="6.5" stroke-linecap="round" opacity=".72"><path d="M50 113h14M157 113h14"/></g>
+ </g>
+ <g transform="translate(67 111) scale(.77) rotate(-12 115 90)">
+  <use href="#bubble" y="15" fill="#101c52" opacity=".36"/>
+  <use href="#bubble" y="8" fill="#209aab"/>
+  <use href="#bubble" fill="url(#mint)" stroke="#a5fff1" stroke-width="2"/>
+  <path d="M32 49Q45 20 96 20" stroke="white" stroke-width="7" stroke-linecap="round" opacity=".52"/>
+  <use href="#eyes" x="82" y="55"/>
+ </g>
+ <g transform="translate(86 49) rotate(-14 24 24)">
+  <rect y="5" width="48" height="45" rx="13" fill="#747ff4"/>
+  <rect width="48" height="45" rx="13" fill="#e1e6ff" stroke="white" stroke-width="1.6"/>
+  <path d="M19 33 29 12" stroke="#5656ca" stroke-linecap="round" stroke-width="5"/>
+ </g>
+ <use href="#glint" x="400" y="48" fill="#ffde81"/>
+ <use href="#glint" x="295" y="246" fill="#fafbff"/>
+ <use href="#glint" transform="translate(43 118) scale(.64)" fill="#8cece9"/>
+ <use href="#glint" transform="translate(175 82) scale(.57)" fill="#fff"/>
+ <use href="#glint" transform="translate(431 197) scale(.78)" fill="#8dffee"/>
+ <use href="#glint" transform="translate(79 249) scale(.5)" fill="#ffd87d"/>
+ <path d="M374 210q9 11 23 7m-25 7q5 9 15 11" stroke="#aab9ff" stroke-width="4" stroke-linecap="round"/>
+</svg>
+
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="wrap tabs">
+      <nav aria-label="안내서 분류">
+        <a href="#join" data-tab="member"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>회원 가이드</a>
+        <a href="#setup" data-tab="admin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v5q0 8-9 12-9-4-9-12V5q4 0 9-3ZM8.5 12l2.5 2.5 4.5-5"/></svg>운영진 가이드</a>
+        <a href="#commands" data-tab="commands"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m9 0h7"/></svg>명령어<span class="total">77</span></a>
+      </nav>
+      <span class="stamp"><time datetime="2026-12-15">2026. 12. 15.</time> 기준</span>
+      <button type="button" class="icon-btn onlyjs" id="search-go" aria-label="검색창으로 이동"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0 M15.5 15.5 21 21"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap content" id="content" tabindex="-1">
+    <section id="results" aria-label="검색 결과" hidden>
+      <div class="heading"><h2>검색 결과</h2><button type="button" id="cancel">검색 닫기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+      <p id="summary" role="status"></p>
+      <div id="matches"></div>
+      <div id="empty" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0 M15.5 15.5 21 21"/></svg><h3>검색 결과가 없습니다</h3><p>짧은 단어로 검색하거나 아래 안내를 확인해 보세요.</p><a class="more" href="#support">문제 해결 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    </section>
+    <div id="reader">
+      <aside>
+        <button class="toc-toggle onlyjs" aria-expanded="false" aria-controls="chapters"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h.3M8 6h13M3 12h.3M8 12h13M3 18h.3M8 18h13"/></svg><span>가이드 목차</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <nav id="chapters" aria-label="가이드 목차"><div class="group" data-role="member"><p class="side-title">회원용 목차</p><a class="side-link" href="#join"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></svg>가입과 게임 역할</a><a class="side-link" href="#attendance"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 10h16M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM9 15l2 2 4-4"/></svg>출석과 미션</a><a class="side-link" href="#shop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg>포인트 상점</a><a class="side-link" href="#news"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h15v14a2 2 0 0 0 4 0V8h-4m2 12H6q-3 0-3-3ZM7 8h7m-7 4h7m-7 4h4"/></svg>게임 소식과 쿠폰</a><a class="side-link" href="#party"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 1 0 14 0m-7 7v4m-4 0h8"/></svg>파티와 음성방</a><a class="side-link" href="#chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 8.5 0 0 1-13 7.6L3 21l1.5-5A9 8.5 0 1 1 21 11.5ZM8 12h.1M12 12h.1M16 12h.1"/></svg>AI 챗봇</a><a class="side-link" href="#privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2Zm6 4v3"/></svg>개인정보와 알림</a></div>
+<div class="group" data-role="admin"><p class="side-title">운영진용 목차</p><a class="side-link" href="#setup"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>서버 설정 시작하기</a><a class="side-link" href="#onboarding"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></svg>가입과 신청서</a><a class="side-link" href="#roles"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>게임 역할 관리</a><a class="side-link" href="#rewards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3v4m10-4v4M4 10h16M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3ZM9 15l2 2 4-4"/></svg>미션 검수와 추첨</a><a class="side-link" href="#orders"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3ZM9 9V6a3 3 0 0 1 6 0v3"/></svg>상품과 주문 관리</a><a class="side-link" href="#announcements"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h6l11-5v16L9 15H3ZM9 9v6m-4 0 2 6h3l-2-6"/></svg>공지와 파티 패널</a><a class="side-link" href="#publishing"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h15v14a2 2 0 0 0 4 0V8h-4m2 12H6q-3 0-3-3ZM7 8h7m-7 4h7m-7 4h4"/></svg>뉴스 검수와 게시</a><a class="side-link" href="#channels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 1 0 14 0m-7 7v4m-4 0h8"/></svg>환영·음성·통계·챗봇</a><a class="side-link" href="#support"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></svg>삭제 요청과 문제 해결</a></div></nav>
+      </aside>
+      <div class="articles"><article id="join" data-role="member" data-label="가입과 게임 역할" data-keywords="규칙 동의 지원자 신청서 임시부원 임시회원 게임 선택 가입 역할 수령"><div class="heading"><h2>가입하고 게임 역할 받기</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">규칙 동의부터 회원 역할을 받기까지, 서버에서 열어 둔 패널을 순서대로 따라가세요.</p>
+<ol class="route"><li>규칙 동의<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>신청서 제출<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>임시 회원<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>역할 수령</li></ol>
+<section class="block"><h3>처음 들어온 서버라면</h3><ol class="steps"><li data-number="1"><h4>규칙 패널에서 ‘규칙에 동의합니다’를 누르세요.</h4><p>서버 규칙을 읽고 동의하면 지원자 역할을 받습니다. 서버에 들어온 것만으로 임시 회원 역할이 생기지는 않습니다.</p></li><li data-number="2"><h4>‘입부 신청서 작성’을 누르고 동의 범위를 고르세요.</h4><p>필수 항목만 동의하거나 선택 항목까지 동의할 수 있습니다. 필요한 답변을 입력해 제출하면 지원자 역할이 임시 회원 역할로 바뀝니다.</p></li><li data-number="3"><h4>‘역할 수령 열기’에서 선택을 마치세요.</h4><p>필수 그룹이 있다면 역할을 하나 이상 고르세요. 서브 게임 역할을 고른 뒤 ‘완료’를 누르면 기본 회원 역할을 받고 임시 역할이 사라집니다. 선택 그룹이 없으면 바로 적용됩니다.</p></li></ol></section>
+<section class="block"><h3>가입 후 게임 역할 바꾸기</h3><dl class="info"><div><dt>역할 선택 열기</dt><dd>공용 게임 패널에서 카테고리를 고르고 원하는 게임을 선택합니다. 같은 역할을 다시 선택하면 해제됩니다.</dd></div><div><dt>검색</dt><dd>게임 이름으로 찾아서 원하는 역할을 선택합니다.</dd></div><div><dt>내 역할 보기</dt><dd>내가 가진 역할을 확인합니다. 서버에서 등록한 게임만 표시됩니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>신청서를 열 수 없을 때</h3><p>먼저 규칙 동의와 지원자 역할을 확인하세요. 신청서를 냈는데 역할이 바뀌지 않았다면 관리자에게 역할 순서와 봇 권한을 확인해 달라고 요청하세요.</p><a class="more" href="#onboarding">가입과 신청서 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#attendance"><span><small>다음</small>출석과 미션</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="attendance" data-role="member" data-label="출석과 미션" data-keywords="포인트 보너스 출첵 미션 인증 반려 랭킹"><div class="heading"><h2>오늘의 출석과 미션</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">서버의 출석 패널에서 시작하세요. 날짜와 월은 한국 시간 자정을 기준으로 바뀝니다.</p>
+<section class="block"><h3>매일 한 번, 출석부터 승인까지</h3><ol class="steps"><li data-number="1"><h4>출석 패널에서 ‘출석하기’를 누르세요.</h4><p>오늘 받은 포인트와 연속 출석 일수, 오늘의 미션을 확인합니다. 같은 날 다시 눌러도 포인트가 중복 지급되지 않습니다.</p></li><li data-number="2"><h4>미션을 마친 뒤 ‘미션 인증 신청’을 누르세요.</h4><p>인증 내용을 적고 필요하면 인증 글 링크나 올린 위치를 덧붙입니다. <a class="cmdref" href="#cmd-출석미션">/출석미션</a>으로도 같은 신청 창을 열 수 있습니다.</p></li><li data-number="3"><h4>검수 결과를 확인하세요.</h4><p>운영진이 승인하면 미션 포인트가 들어옵니다. 반려되면 사유를 확인하고 필요한 부분을 보완하세요.</p></li></ol></section>
+<section class="block"><h3>내 출석과 결과 확인</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-출석정보">/출석정보</a></dt><dd>내 포인트와 월간 출석·미션·추첨권 현황을 확인합니다. 타인 조회는 Discord 관리자에게만 허용됩니다.</dd></div><div><dt><a class="cmdref" href="#cmd-출석미션">/출석미션</a></dt><dd>오늘 출석 후 미션을 신청합니다. 이미 승인됐거나 대기 중이면 중복 신청할 수 없습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-미션결과">/개인정보 미션결과</a></dt><dd>검토 상태와 반려 사유를 본인만 확인합니다. 최근 기록부터 한 페이지에 3건씩 표시됩니다.</dd></div><div><dt><a class="cmdref" href="#cmd-출석랭킹">/출석랭킹</a></dt><dd>공개를 허용한 회원의 순위를 채널에 표시합니다. month를 생략하면 이번 달, 2026-12를 선택하면 해당 월을 조회합니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>포인트 계산 예시</h3><p>기본 출석은 10P, 미션 승인은 10P입니다. 7일·14일·30일 연속 출석 시 각각 30P·50P·100P가 추가됩니다. 서버에서 기본 점수를 바꿀 수 있습니다.</p></div></div>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>순위에 이름이 보이지 않는다면</h3><p><a class="cmdref" href="#cmd-개인정보-알림설정">/개인정보 알림설정</a>에서 ‘출석 순위’를 허용하세요. 공개하지 않아도 출석과 보상은 그대로 적용됩니다.</p><a class="more" href="#privacy">개인정보와 알림 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#join"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>가입과 게임 역할</span></a><a href="#shop"><span><small>다음</small>포인트 상점</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="shop" data-role="member" data-label="포인트 상점" data-keywords="추첨 응모 티켓 환불 굿즈 주문 상품"><div class="heading"><h2>포인트로 상품 구매하기</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">포인트와 주문은 서버별로 관리됩니다. 구매한 서버에서 내역을 확인하세요.</p>
+<ol class="route"><li>상품 선택·구매<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>구매 수량 입력<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>구매 확정<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>내 구매 내역</li></ol>
+<section class="block"><h3>상점 열기</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-상점">/상점</a></dt><dd>공개 패널로 이동합니다. 패널이 없다면 서버 운영진에게 설치를 요청하세요.</dd></div><div><dt><a class="cmdref" href="#cmd-출석상점">/출석상점</a></dt><dd>출석 메뉴에서 같은 상점으로 이동합니다. 출석 패널의 ‘상점으로 이동’ 버튼도 사용할 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-내구매내역">/내구매내역</a></dt><dd>내 주문번호와 상품, 포인트 사용 내역, 전달 또는 환불 상태를 확인합니다.</dd></div></dl></section>
+<section class="block"><h3>구매를 확정하기 전에</h3><ol class="steps"><li data-number="1"><h4>상품 설명과 잔여 재고를 읽어 보세요.</h4><p>구매할 상품을 고르고 수량을 1~100개 범위에서 입력하세요. 추첨권은 별도의 월별 한도가 적용됩니다.</p></li><li data-number="2"><h4>총액과 남을 포인트를 확인하세요.</h4><p>‘구매 확정’을 누르면 포인트가 차감됩니다. 가격이나 재고가 바뀌었다면 상품 목록을 다시 열어 확인하세요.</p></li></ol></section>
+<section class="block"><h3>상품에 따라 받는 방법이 다릅니다</h3><dl class="info"><div><dt>일반 상품</dt><dd>‘전달 대기’로 표시됩니다. 운영진이 실제 상품을 전달한 뒤 완료 처리합니다. 취소나 환불은 주문번호와 함께 문의하세요.</dd></div><div><dt>월간 추첨권</dt><dd>구매 즉시 이번 달 추첨권에 반영됩니다. 최소 출석 일수, 가격과 월 한도는 서버마다 다를 수 있습니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>기본 추첨 조건</h3><p>월 7일 이상 출석, 한 장 100P, 월 최대 5장입니다. 추첨 시점의 서버 가입과 지정 회원 역할도 확인합니다. 장수가 많을수록 뽑힐 가능성이 높고 한 번의 추첨에서 중복 당첨은 없습니다.</p><a class="more" href="#rewards">미션 검수와 추첨 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#attendance"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>출석과 미션</span></a><a href="#news"><span><small>다음</small>게임 소식과 쿠폰</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="news" data-role="member" data-label="게임 소식과 쿠폰" data-keywords="업데이트 보상 일정 리딤코드 이벤트 쿠폰"><div class="heading"><h2>게임 소식과 이벤트 찾기</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">서버에 수집된 공식 공지에서 소식과 일정을 찾습니다. 조회 결과는 실행한 채널에 표시됩니다.</p>
+<section class="block"><h3>무엇을 찾고 있나요?</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-게임소식">/게임소식</a></dt><dd>게임·기간·분류·중요도로 결과를 좁힙니다. 기본 기간은 최근 30일이며 한 번에 최대 8건을 보여 줍니다.</dd></div><div><dt><a class="cmdref" href="#cmd-이벤트일정">/이벤트일정</a></dt><dd>게임과 상태로 일정을 찾습니다. ‘진행 중’이 기본이며 ‘시작 예정’이나 ‘종료 임박’도 선택할 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-쿠폰">/쿠폰</a></dt><dd>공식 원문에서 확인한 쿠폰을 봅니다. 게임을 지정하면 그 게임의 결과만 표시합니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>예시  1    원신의 최근 업데이트 소식</h3><p><a class="cmdref" href="#cmd-게임소식">/게임소식</a>을 선택하고 게임은 ‘원신’, 기간은 ‘최근 7일’, 분류는 ‘버전 업데이트’로 정합니다. 결과가 없으면 분류를 지우거나 기간을 넓혀 보세요.</p></div></div>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>예시  2    종료가 가까운 이벤트</h3><p><a class="cmdref" href="#cmd-이벤트일정">/이벤트일정</a>에서 게임은 ‘젠레스 존 제로’, 상태는 ‘종료 임박’으로 선택합니다. 참여 전에 원문에서 종료 시각과 참여 조건을 확인하세요.</p></div></div>
+<section class="block"><h3>검색 범위</h3><dl class="info"><div><dt>지원 게임</dt><dd>원신, 붕괴: 스타레일, 젠레스 존 제로, 붕괴3rd</dd></div><div><dt>기간과 중요도</dt><dd>최근 7일·30일·90일·전체 중 고릅니다. 중요도는 1~5이며 ‘4 이상’을 고르면 4와 5에 해당하는 소식이 나옵니다.</dd></div><div><dt>자료 출처</dt><dd>게임 공식 사이트, HoYoLAB, 네이버 카페·게임 라운지, YouTube에 공개된 공식 소식을 수집합니다.</dd></div></dl></section>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>목록에 없는 소식</h3><p>수집과 검수에 시간이 걸릴 수 있습니다. 날짜가 확인되지 않은 이벤트나 확인되지 않은 쿠폰은 목록에서 빠질 수 있습니다.</p><a class="more" href="#publishing">뉴스 검수와 게시 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#shop"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>포인트 상점</span></a><a href="#party"><span><small>다음</small>파티와 음성방</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="party" data-role="member" data-label="파티와 음성방" data-keywords="파티 모집 음성 채팅 음성방 임시방 보이스 디코 방만들기"><div class="heading"><h2>파티 모집과 임시 음성방</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">파티 패널에서는 모집글을 만들고, 지정된 음성 채널에 들어가면 대화방이 열립니다.</p>
+<section class="block"><h3>파티 모집글 만들기</h3><ol class="steps"><li data-number="1"><h4>패널에서 ‘파티 모집’을 선택하세요.</h4><p>멘션 없음, @here, @everyone, 특정 역할 중 하나를 고르세요. 특정 역할을 고른 경우 멘션할 역할도 선택하고 ‘작성 시작’을 누릅니다.</p></li><li data-number="2"><h4>모집 조건을 적고 제출하세요.</h4><p>제목, 시작 시간, 최대 인원과 설명을 입력합니다. 최대 인원은 1~99명입니다. 모집글은 운영진이 지정한 모집 채널에 올라갑니다.</p></li><li data-number="3"><h4>이미지는 작성 후 90초 안에 올리세요.</h4><p>안내받은 패널 채널에 작성자가 이미지 1장을 올리면 모집글에 반영되고 업로드 메시지는 정리됩니다.</p></li></ol></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>일반 대화는 다른 채널에서 하세요</h3><p>파티 패널 채널에서는 관련 없는 글과 파일도 자동 삭제될 수 있습니다. 이미지 업로드 시간이 지났다면 원본을 다시 올리기 전에 운영진에게 확인하세요.</p></div></div>
+<section class="block"><h3>모집글의 버튼</h3><dl class="info"><div><dt>참가 / 미참가</dt><dd>‘참가’로 명단에 들어가고 ‘미참가’로 빠집니다. 작성자는 참가 명단과 모집 정원에서 제외됩니다.</dd></div><div><dt>마감</dt><dd>작성자나 Discord 관리자가 모집을 닫을 때 누릅니다.</dd></div></dl></section>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>임시 음성방 이용하기</h3><p>안내받은 음성 입장 채널에 접속하면 내 방이 만들어지고 자동으로 이동합니다. 기존 방에 사람이 남아 있으면 새 방을 만들지 않습니다. 마지막 사람이 나가면 봇이 빈 방을 정리합니다.</p><a class="more" href="#channels">환영·음성·통계·챗봇 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#news"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>게임 소식과 쿠폰</span></a><a href="#chat"><span><small>다음</small>AI 챗봇</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="chat" data-role="member" data-label="AI 챗봇" data-keywords="인공지능 대화 메모 검색 기억 호출어 헤이엘아"><div class="heading"><h2>헤이엘과 대화하기</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">봇 대화가 허용된 서버 채널에서 호출어와 질문을 한 메시지로 보내세요.</p>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>이렇게 불러 보세요</h3><p>헤이엘아, 오늘 날짜가 어떻게 돼?<br>HEYEL 이 서버 규칙은 어디서 확인해?<br>봇아, 친구들이랑 할 협동 게임을 추천해 줘.</p></div></div>
+<section class="block"><h3>대화가 시작되는 조건</h3><dl class="info"><div><dt>기본 호출어</dt><dd>헤이엘아, 헤이엘, HEYEL, 봇아 중 하나로 시작하세요. 영어는 대소문자를 구분하지 않습니다.</dd></div><div><dt>맞춤 호출어</dt><dd>서버에서 따로 지정한 호출어가 우선합니다. 답이 없으면 대화 채널과 호출어를 확인하세요. DM에서는 동작하지 않습니다.</dd></div><div><dt>길이와 대기</dt><dd>호출어를 제외하고 300자 이내로 보내세요. 앞선 답변을 기다렸다가 다시 질문하세요. 혼잡 안내가 뜨면 잠시 후 시도하세요.</dd></div></dl></section>
+<section class="block"><h3>개인 메모와 검색 설정</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-개인정보-기억저장">/개인정보 기억저장</a></dt><dd>챗봇이 켜진 서버에서 400자 이내로 메모를 남깁니다. 공개 답변에는 넣지 않으며 최대 180일 보관합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-기억목록">/개인정보 기억목록</a></dt><dd>저장한 개인 메모를 본인만 최신순으로 확인합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-기억삭제">/개인정보 기억삭제</a></dt><dd>확인 후 이 서버의 개인 메모를 전부 지웁니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-웹검색">/개인정보 웹검색</a></dt><dd>검색 허용 여부를 관리합니다. 현재 외부 검색은 운영 설정에서 꺼져 있어 개인이 허용해도 사용할 수 없습니다.</dd></div></dl></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>대화와 메모를 구분하세요</h3><p>채널에서 보낸 대화는 다른 회원도 읽을 수 있습니다. 연락처나 계정 정보를 적지 마세요. 최신 공지와 쿠폰은 게임 소식 명령으로 찾아보세요.</p><a class="more" href="#news">게임 소식과 쿠폰 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#party"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>파티와 음성방</span></a><a href="#privacy"><span><small>다음</small>개인정보와 알림</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="privacy" data-role="member" data-label="개인정보와 알림" data-keywords="약관 개인정보 삭제 요청 정책 철회 공개 퇴장 DM"><div class="heading"><h2>내 정보와 공개 범위 관리</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">각 설정은 명령을 실행한 서버에 적용됩니다. 공개를 허용하기 전에 대상과 내용을 읽어 보세요.</p>
+<section class="block"><h3>내 정보 확인과 공개 선택</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-개인정보-조회">/개인정보 조회</a></dt><dd>가입·출석·주문·대화 등 내 정보의 보관 현황과 허용 항목을 나만 확인합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-입장인사">/개인정보 입장인사</a></dt><dd>환영 채널을 확인한 뒤 ‘확인’을 누르면 표시명과 프로필 이미지가 담긴 인사를 한 번 게시합니다. 서버별로 1시간에 한 번 요청할 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-알림설정">/개인정보 알림설정</a></dt><dd>퇴장 안내, 출석 순위, 당첨 발표, 미션 반려 DM을 각각 선택합니다. 처음에는 네 항목이 모두 꺼져 있습니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>미션 반려 안내만 받으려면</h3><p><a class="cmdref" href="#cmd-개인정보-알림설정">/개인정보 알림설정</a>에서 항목은 ‘미션 반려 DM’, 허용은 ‘참’으로 선택하고 확인하세요. ‘거짓’으로 바꾸면 이후 알림을 중단합니다. 이미 전송한 메시지는 남습니다.</p></div></div>
+<section class="block"><h3>어디까지 지워지나요?</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-개인정보-대화삭제">/개인정보 대화삭제</a></dt><dd>봇이 저장한 내 질문과 연결된 답변을 지웁니다. Discord 채널에 남은 원본 메시지는 직접 삭제해야 합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-개인정보-삭제">/개인정보 삭제</a></dt><dd>확인하면 신청서·규칙 동의·대화·개인 메모·검색 동의와 알림 선택을 지웁니다. 나머지 자료는 서버 관리자에게 추가 삭제 요청으로 접수됩니다.</dd></div></dl></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>전체 삭제 요청 전에</h3><p>삭제는 되돌릴 수 없고 가입 절차에 영향을 줄 수 있습니다. 기존 역할, 포인트, 주문은 즉시 삭제되지 않습니다. 관리자에게 요청자 계정 번호와 접수 시각이 표시됩니다.</p></div></div>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>Discord에서 정책 문서 열기</h3><p><a class="cmdref" href="#cmd-이용약관">/이용약관</a> 또는 <a class="cmdref" href="#cmd-개인정보-처리방침">/개인정보 처리방침</a>을 실행하면 해당 문서의 링크가 나에게만 표시됩니다.</p></div></div>
+<div class="related"><a href="index.html">이용약관 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="privacy.html">개인정보 처리방침 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>AI 챗봇</span></a><a href="#setup"><span><small>다음</small>서버 설정 시작하기</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="setup" data-role="admin" data-label="서버 설정 시작하기" data-keywords="처음 시작 설치 방법 관리자 권한 연결해제 설정"><div class="heading"><h2>새 서버에서 시작하기</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">서버 관리 권한이 있으면 설정할 수 있습니다. 새 서버의 기능은 모두 꺼진 상태에서 시작합니다.</p>
+<ol class="route"><li><a class="cmdref" href="#cmd-설정-시작">/설정 시작</a><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>기능별 설정<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>패널 설치<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li><a class="cmdref" href="#cmd-설정-점검">/설정 점검</a></li></ol>
+<section class="block"><h3>처음 설정하는 순서</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-시작">/설정 시작</a></dt><dd>쓸 기능을 선택해 안내를 읽습니다. 실제 설정은 안내된 기능별 명령에서 저장합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-확인">/설정 확인</a></dt><dd>현재 서버의 활성 기능, 연결된 채널과 뉴스 게시 방식을 확인합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-기능">/설정 기능</a></dt><dd>기능을 고르고 사용 여부를 지정합니다. ‘거짓’은 기능을 중지합니다. 켜기 전에 관련 역할과 채널을 연결하세요.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-연결해제">/설정 연결해제</a></dt><dd>자동완성 목록에서 기존 채널이나 역할 연결을 골라 해제합니다. Discord의 채널이나 역할 자체는 남습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-점검">/설정 점검</a></dt><dd>누락된 설정, 사라진 채널, 봇 권한과 시작 오류를 확인합니다. 문제를 고친 뒤 해당 기능의 설정을 다시 저장합니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>운영진에게 권한을 나눠 주려면</h3><p><a class="cmdref" href="#cmd-설정-운영진">/설정 운영진</a>에서 미션 검수, 뉴스 검수, 포인트 관리, 가입 신청서 조회 중 한 용도를 고르고 담당 역할을 지정하세요. 용도마다 따로 저장해야 합니다. 역할을 비워서 실행하면 해당 지정을 해제합니다.</p></div></div>
+<section class="block"><h3>누가 무엇을 할 수 있나요?</h3><dl class="info"><div><dt>서버 관리자</dt><dd>관리자 또는 서버 관리 권한으로 설정합니다. 타인 출석 조회와 파티 패널 설치는 Discord 관리자 권한이 필요합니다.</dd></div><div><dt>지정 담당자</dt><dd>각자 맡은 업무만 처리합니다. 예를 들어 신청서 조회 담당자가 포인트 지급 권한까지 받는 것은 아닙니다.</dd></div><div><dt>헤이엘의 역할</dt><dd>역할을 지급하려면 봇에 역할 관리 권한이 있어야 하며, 봇의 최고 역할이 지급·회수할 역할보다 위에 있어야 합니다.</dd></div></dl></section>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#privacy"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>개인정보와 알림</span></a><a href="#onboarding"><span><small>다음</small>가입과 신청서</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="onboarding" data-role="admin" data-label="가입과 신청서" data-keywords="임시회원 질문 지원자 개인정보 동의 패널 규칙 가입 설정"><div class="heading"><h2>가입 절차와 신청서 관리</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">가입 신청을 받는 채널과 운영진이 기록을 확인하는 채널은 분리하세요.</p>
+<section class="block"><h3>가입에 필요한 역할과 채널</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-규칙">/설정 규칙</a></dt><dd>규칙 내용과 동의 후 지급할 지원자 역할을 연결합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-가입">/설정 가입</a></dt><dd>신청·기록 채널, 기본·지원자·임시 역할을 지정합니다. 세 역할은 서로 달라야 합니다. 역할 수령 채널도 연결할 수 있습니다. 이 명령은 규칙 기능도 켭니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-가입질문">/설정 가입질문</a></dt><dd>서로 다른 질문 1~5개를 | 기호로 구분합니다. 한 항목은 45자 이내입니다. 선택 질문은 맨 앞에 ?를 붙이세요.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-가입역할">/설정 가입역할</a></dt><dd>그룹별로 역할을 선택합니다. 선택 역할과 동시 선택 제외 역할은 합쳐서 최대 20개입니다. 항상 지급할 역할은 따로 등록합니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>가입 질문 예시</h3><p>닉네임 | 자기소개 | ?좋아하는 게임<br>?가 붙은 마지막 질문은 선택 사항입니다. 연락처·주민등록번호·건강정보·신분증 등은 질문하거나 답변에 넣을 수 없습니다.</p></div></div>
+<section class="block"><h3>채널을 옮겨 가며 패널 만들기</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-규칙패널생성">/규칙패널생성</a></dt><dd>규칙과 동의 버튼을 현재 채널에 게시합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-입부신청서패널생성">/입부신청서패널생성</a></dt><dd>지원자가 보게 될 채널에 신청서 버튼을 만듭니다.</dd></div><div><dt><a class="cmdref" href="#cmd-신규가입역할패널생성">/신규가입역할패널생성</a></dt><dd>임시 회원이 역할 수령을 마칠 채널에 버튼을 만듭니다.</dd></div></dl></section>
+<section class="block"><h3>신청서 조회 담당자의 명령</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-입부신청서목록">/입부신청서목록</a></dt><dd>최근 신청서를 봅니다. limit으로 표시 건수를 정합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-입부신청서조회">/입부신청서조회</a></dt><dd>member에서 회원을 선택해 그 사람의 기록을 봅니다.</dd></div><div><dt><a class="cmdref" href="#cmd-입부신청서내보내기">/입부신청서내보내기</a></dt><dd>일괄 다운로드는 중단되어 있습니다. 제한 안내를 확인하고 필요한 회원만 개별 조회하세요.</dd></div></dl></section>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#setup"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>서버 설정 시작하기</span></a><a href="#roles"><span><small>다음</small>게임 역할 관리</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="roles" data-role="admin" data-label="게임 역할 관리" data-keywords="등록 동기화 추가 삭제 선택 카테고리 역할 설정"><div class="heading"><h2>게임 역할과 패널 설정</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">회원이 직접 받을 수 있는 게임 역할을 미리 만든 뒤, 카테고리와 공용 패널을 구성합니다.</p>
+<section class="block"><h3>처음 설치할 때</h3><ol class="steps"><li data-number="1"><h4><a class="cmdref" href="#cmd-설정-역할">/설정 역할</a>로 기본 회원 역할을 지정하세요.</h4><p>필요하면 활동·미활동 구분 역할과 기준 카테고리를 지정합니다. Discord 접속 상태 대신 기준 카테고리의 게임 역할 보유 여부를 사용합니다.</p></li><li data-number="2"><h4><a class="cmdref" href="#cmd-카테고리추가">/카테고리추가</a>와 <a class="cmdref" href="#cmd-게임추가">/게임추가</a>로 목록을 만드세요.</h4><p>예를 들어 ‘협동 게임’ 카테고리를 만든 다음 게임추가에서 그 카테고리와 이미 만든 Discord 역할을 고릅니다. 이모지는 선택 사항입니다.</p></li><li data-number="3"><h4><a class="cmdref" href="#cmd-게임패널생성">/게임패널생성</a>을 실행하세요.</h4><p>회원이 볼 채널에서 패널을 만들고 역할 선택, 검색, 내 역할 보기 버튼이 동작하는지 확인합니다.</p></li></ol></section>
+<section class="block"><h3>설치 후 관리</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-게임패널갱신">/게임패널갱신</a></dt><dd>저장된 공용 패널을 최신 목록으로 다시 그립니다.</dd></div><div><dt><a class="cmdref" href="#cmd-게임삭제">/게임삭제</a></dt><dd>카테고리와 역할을 골라 패널의 등록 목록에서 뺍니다.</dd></div><div><dt><a class="cmdref" href="#cmd-카테고리삭제">/카테고리삭제</a></dt><dd>카테고리와 그 안에 등록된 게임 목록을 함께 제거합니다. 삭제할 범위를 먼저 확인하세요.</dd></div><div><dt><a class="cmdref" href="#cmd-호요게임역할동기화">/호요게임역할동기화</a></dt><dd>기본 회원 역할을 가진 사람들의 게임 구분 역할을 일괄 정리합니다. 실행 후 변경 인원과 실패 내역을 확인하세요.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>명령어 이름은 그대로 입력하세요</h3><p>봇 이름은 HEYEL입니다. 게임 구분 역할을 동기화하는 실제 명령 이름은 <a class="cmdref" href="#cmd-호요게임역할동기화">/호요게임역할동기화</a>입니다.</p></div></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>직접 선택할 수 있는 역할의 범위</h3><p>서버 관리나 멤버 관리처럼 강한 권한이 있는 역할은 선택 목록에 넣지 마세요. 지급이 실패하면 봇의 역할 위치와 역할 관리 권한을 확인하세요.</p><a class="more" href="#setup">서버 설정 시작하기 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#onboarding"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>가입과 신청서</span></a><a href="#rewards"><span><small>다음</small>미션 검수와 추첨</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="rewards" data-role="admin" data-label="미션 검수와 추첨" data-keywords="출석 설정 보상 초기화 담당 당첨자 추첨권"><div class="heading"><h2>출석·미션 검수와 추첨</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">출석 점수, 비공개 미션 검수 채널, 추첨 기준을 정한 뒤 패널을 게시합니다.</p>
+<section class="block"><h3>출석과 미션 준비</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-출석">/설정 출석</a></dt><dd>출석점수와 미션점수는 생략하면 각각 10P로 저장됩니다. 기존 점수를 유지하려면 값을 함께 입력하세요. 검수채널과 검수역할도 지정할 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-출석패널생성">/출석패널생성</a></dt><dd>회원이 출석할 채널에서 실행합니다. 패널의 ‘출석하기’를 누르면 개인 화면이 열립니다.</dd></div><div><dt><a class="cmdref" href="#cmd-출석기록내보내기">/출석기록내보내기</a></dt><dd>현재는 일괄 다운로드 제한을 안내합니다. Discord 관리자는 <a class="cmdref" href="#cmd-출석정보">/출석정보</a>에서 회원별로 조회할 수 있습니다.</dd></div></dl></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>검수 채널은 운영진 전용으로 설정하세요</h3><p>기본 역할이 채널을 볼 수 있으면 미션 신청이 차단됩니다. 담당자는 ‘내용 확인’으로 증빙을 확인하고 ‘승인’ 또는 ‘거부’를 선택합니다. 반려 사유는 회원이 <a class="cmdref" href="#cmd-개인정보-미션결과">/개인정보 미션결과</a>에서 확인합니다.</p></div></div>
+<section class="block"><h3>월간 추첨과 지급 기록</h3><ol class="steps"><li data-number="1"><h4><a class="cmdref" href="#cmd-출석추첨">/출석추첨</a>에서 당첨자수와 month를 확인하세요.</h4><p>당첨자는 1~10명, 기본 1명입니다. 월은 2026-12 형식이며 생략하면 이번 달입니다. 한 번의 추첨에서 추첨권 수에 비례해 뽑고 같은 사람은 중복 당첨되지 않습니다.</p></li><li data-number="2"><h4>실행자 전용 결과를 확인하고 보상을 전달하세요.</h4><p>공개를 허용한 당첨자만 실행 채널에 표시됩니다. 발표에 실패해도 추첨 기록이 이미 남았다면 다시 추첨하지 마세요.</p></li><li data-number="3"><h4><a class="cmdref" href="#cmd-개인정보-지급완료">/개인정보 지급완료</a>로 해당 월을 마무리하세요.</h4><p>추첨월을 2026-12 형식으로 입력하고 모든 보상을 전달한 뒤 확인합니다. 지급 완료일로부터 90일 후 추첨 기록 정리 대상이 됩니다.</p></li></ol></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>시험할 때만  <a class="cmdref" href="#cmd-출석미션테스트초기화">/출석미션테스트초기화</a></h3><p>대상 회원의 오늘 미션 신청과 승인 상태를 초기화하고 승인 포인트를 회수할 수 있습니다. 출석 자체는 유지됩니다.</p></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#roles"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>게임 역할 관리</span></a><a href="#orders"><span><small>다음</small>상품과 주문 관리</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="orders" data-role="admin" data-label="상품과 주문 관리" data-keywords="포인트 지급 차감 환불 재고 등록 상점"><div class="heading"><h2>상품 등록과 주문 처리</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">상점은 출석 기능과 포인트를 공유합니다. 서버 관리자가 사용 조건을 정하고 담당자가 주문을 관리합니다.</p>
+<section class="block"><h3>상점 설치와 상품 관리</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-상점">/설정 상점</a></dt><dd>먼저 <a class="cmdref" href="#cmd-설정-출석">/설정 출석</a>을 실행하세요. 추첨권 가격·월 한도·최소 출석일과 비공개 주문 알림 채널을 정합니다. 주문채널 지정과 알림해제는 동시에 쓸 수 없습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-상점패널생성">/상점패널생성</a></dt><dd>채널을 고르거나 현재 채널에 공개 패널을 설치합니다. 담당자가 <a class="cmdref" href="#cmd-상점">/상점</a>을 실행해도 패널을 설치하거나 갱신할 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-상점관리">/상점관리</a></dt><dd>상품과 주문을 관리하는 개인 화면을 엽니다.</dd></div><div><dt><a class="cmdref" href="#cmd-상품등록">/상품등록</a></dt><dd>이름과 가격을 입력합니다. 가격은 1~1,000,000P이며 재고를 생략하거나 -1로 두면 무제한, 0이면 품절입니다.</dd></div><div><dt><a class="cmdref" href="#cmd-상품수정">/상품수정</a></dt><dd>상품번호를 고르고 바꿀 항목을 입력합니다. 일시 중단은 판매중을 ‘거짓’으로 바꿉니다.</dd></div><div><dt><a class="cmdref" href="#cmd-상품삭제">/상품삭제</a></dt><dd>상품번호로 판매 목록에서 제거합니다. 구매 이력은 남습니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>주문 처리  <a class="cmdref" href="#cmd-상점주문">/상점주문</a></h3><p>주문번호를 생략하면 전달 대기 목록이 열립니다. 상품을 실제로 건넨 뒤 ‘전달 완료 처리’와 ‘전달 완료 확정’을 누릅니다. 대기 중 취소하려면 ‘취소·환불’에서 사유를 입력하세요. 포인트와 차감했던 재고가 복구됩니다.</p></div></div>
+<section class="block"><h3>포인트 관리 담당자</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-포인트지급">/포인트지급</a></dt><dd>대상과 포인트를 선택하고 지급 사유를 남깁니다.</dd></div><div><dt><a class="cmdref" href="#cmd-포인트차감">/포인트차감</a></dt><dd>대상과 차감량을 입력합니다. 보유 포인트보다 크게 입력하면 가진 만큼만 차감합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-포인트기록">/포인트기록</a></dt><dd>대상의 최근 거래를 본인 전용 응답으로 확인합니다. 기본 10건이며 최대 20건까지 조회합니다.</dd></div></dl></section>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>최종 확인</h3><p>이미 처리한 주문은 다시 환불할 수 없습니다. 실제 전달 전에는 완료 버튼을 누르지 마세요.</p></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#rewards"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>미션 검수와 추첨</span></a><a href="#announcements"><span><small>다음</small>공지와 파티 패널</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="announcements" data-role="admin" data-label="공지와 파티 패널" data-keywords="서버 공지 설정 관리자 멘션 모집 채널"><div class="heading"><h2>공지 작성과 파티 패널</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">공지는 전송 전에 미리 보고, 파티는 작성용 채널과 모집글이 올라오는 채널을 분리하세요.</p>
+<section class="block"><h3>공지를 한 번 보내려면</h3><ol class="steps"><li data-number="1"><h4><a class="cmdref" href="#cmd-설정-공지">/설정 공지</a>에서 기본채널을 고르세요.</h4><p>공지 채널에서 헤이엘이 메시지와 임베드를 보낼 수 있는지 확인합니다.</p></li><li data-number="2"><h4><a class="cmdref" href="#cmd-공지패널">/공지패널</a>을 열고 공지 종류를 고르세요.</h4><p>서버 공지, 이벤트 공지, 점검 공지, 중요 공지 중 하나를 누릅니다. 대상 채널과 제목·내용을 입력하고 추가 정보나 하단 문구를 덧붙입니다.</p></li><li data-number="3"><h4>미리보기에서 채널과 멘션 범위를 확인하세요.</h4><p>멘션 없음, @everyone, @here 중 고릅니다. 필요한 범위만 선택한 뒤 ‘공지 전송’을 누르세요. 작성 도중 취소할 수도 있습니다.</p></li></ol></section>
+<section class="block"><h3>파티 모집 준비</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-파티">/설정 파티</a></dt><dd>모집글이 올라갈 채널을 지정하고 파티 기능을 켭니다.</dd></div><div><dt><a class="cmdref" href="#cmd-파티모집패널생성">/파티모집패널생성</a></dt><dd>Discord 관리자가 패널채널과 모집글채널을 선택합니다. 회원은 패널에서 작성하고 게시된 글에서 참가합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-파티모집패널재설치">/파티모집패널재설치</a></dt><dd>저장된 설정을 이용해 채널 맨 아래에 패널을 다시 만듭니다. 채널이 바뀌었다면 채널을 지정해 새로 설치하세요.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>권장 채널 구성</h3><p>패널채널은 #파티작성, 모집글채널은 #파티모집으로 지정합니다. 헤이엘에 메시지 보내기·링크 첨부·파일 첨부·메시지 관리를 허용하고 채널 접근 범위를 확인하세요.</p></div></div>
+<div class="callout warn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10.3 4a2 2 0 0 1 3.4 0l8 14a2 2 0 0 1-1.7 3H4a2 2 0 0 1-1.7-3ZM12 9v5m0 3h.01"/></svg><div><h3>파티 패널은 전용 채널에 설치하세요</h3><p>패널 채널의 일반 대화나 무관한 파일은 자동 삭제될 수 있습니다. 회원에게 이미지 업로드 위치와 90초 제한을 미리 알려 주세요.</p><a class="more" href="#party">파티와 음성방 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#orders"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>상품과 주문 관리</span></a><a href="#publishing"><span><small>다음</small>뉴스 검수와 게시</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="publishing" data-role="admin" data-label="뉴스 검수와 게시" data-keywords="뉴스 게임 소식 검수 채널 자동 게시 포럼 소식"><div class="heading"><h2>공식 소식 검수와 게시</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">검수하는 곳은 운영진만 보는 텍스트 채널로, 회원에게 공개하는 곳은 포럼으로 정합니다.</p>
+<ol class="route"><li>공식 출처 수집<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>내용 검수<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>게시 판단<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></li><li>포럼 갱신</li></ol>
+<section class="block"><h3>뉴스 설정 명령</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-뉴스">/설정 뉴스</a></dt><dd>검수채널과 게시포럼을 지정합니다. 필요하면 검수역할도 연결하세요. 서버 관리자는 <a class="cmdref" href="#cmd-설정-운영진">/설정 운영진</a>에서 뉴스 검수 담당자를 바꿀 수 있습니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-뉴스알림">/설정 뉴스알림</a></dt><dd>게임별로 알림 역할을 연결합니다. 게임을 고르고 역할을 비워 실행하면 해당 게임의 알림 역할이 해제됩니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-뉴스게시">/설정 뉴스게시</a></dt><dd>‘관리자 승인’ 또는 ‘자동게시’를 선택합니다. 새 서버의 기본 방식은 관리자 승인입니다.</dd></div><div><dt><a class="cmdref" href="#cmd-소식시스템상태">/소식시스템상태</a></dt><dd>서버 관리자 또는 뉴스 검수 담당자가 수집기, AI 검수, 저장소와 포럼 상태를 점검합니다.</dd></div></dl></section>
+<section class="block"><h3>게시 방식을 고르는 기준</h3><dl class="info"><div><dt>관리자 승인</dt><dd>검수 채널에서 원문과 요약을 대조합니다. ‘게시’, ‘수정’, ‘무시’, ‘다시 분석’ 중 하나를 선택합니다.</dd></div><div><dt>자동게시</dt><dd>전환 이후 수집된 새 소식이 대상입니다. 모든 소식에 GPT 최종 검수가 필요하며 주제 판단이 모호하거나 검수가 실패하면 게시가 보류됩니다.</dd></div></dl></section>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>포럼 권한 점검</h3><p>헤이엘에 포럼 보기, 글 게시, 링크 첨부, 게시물 댓글 작성과 이전 메시지 보기를 허용하세요. 관련 소식은 기존 주제의 첫 글에 반영될 수 있습니다.</p></div></div>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>게시물이 늦게 보인다면</h3><p><a class="cmdref" href="#cmd-설정-확인">/설정 확인</a>에서 게시 방식을 확인한 다음 <a class="cmdref" href="#cmd-소식시스템상태">/소식시스템상태</a>와 검수 대기 글을 살펴보세요. AI 검수 사용량이 한도에 도달하면 자동게시가 보류될 수 있습니다.</p></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#announcements"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>공지와 파티 패널</span></a><a href="#channels"><span><small>다음</small>환영·음성·통계·챗봇</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="channels" data-role="admin" data-label="환영·음성·통계·챗봇" data-keywords="인사 임시 음성 채널 설정 음성방 만들기 챗봇 호출어 마인크래프트"><div class="heading"><h2>환영·음성·통계·챗봇 설정</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">한 기능만 필요하면 해당 설정만 진행하세요. 나머지는 꺼 둬도 됩니다.</p>
+<section class="block"><h3>회원 안내와 채널 자동화</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-환영">/설정 환영</a></dt><dd>환영 채널과 문구를 지정합니다. 문구에 {member}와 {server}를 쓰면 표시명과 서버 이름으로 바뀝니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-음성">/설정 음성</a></dt><dd>입장채널에 음성 채널을 선택하세요. 봇에 음성 채널 연결·채널 관리·멤버 이동 권한이 필요합니다. 생성될 방이 속할 카테고리의 권한도 확인하세요.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-통계">/설정 통계</a></dt><dd>인원·봇 수·날짜·활동일을 표시할 음성 채널을 선택합니다. 기준일은 2026-12-01 같은 형식으로 지정합니다. 봇이 채널 이름을 수정할 수 있어야 합니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>임시 음성방만 쓰는 서버라면</h3><p>입장용 음성 채널을 하나 만들고 <a class="cmdref" href="#cmd-설정-음성">/설정 음성</a>의 입장채널에 연결하세요. <a class="cmdref" href="#cmd-설정-점검">/설정 점검</a> 후 직접 들어가서 자동 이동과 마지막 퇴장 후 방 정리를 확인합니다.</p><a class="more" href="#party">파티와 음성방 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<section class="block"><h3>채팅 채널과 답변 설정</h3><dl class="info"><div><dt><a class="cmdref" href="#cmd-설정-챗봇">/설정 챗봇</a></dt><dd>대화채널을 정합니다. 호출어를 입력하면 그 말만 사용합니다. 기본 호출어로 돌아가려면 대화채널을 다시 지정하고 호출어를 비워 실행합니다.</dd></div><div><dt><a class="cmdref" href="#cmd-설정-챗봇안내">/설정 챗봇안내</a></dt><dd>서버 안내와 마인크래프트 정보를 저장합니다. 비워 둔 입력란은 빈 내용으로 바뀌므로 유지할 정보도 함께 입력하세요. 이 명령만으로는 챗봇이 켜지지 않습니다.</dd></div></dl></section>
+<div class="callout ex"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 11v6m0-10h.01"/></svg><div><h3>회원이 볼 수 있는 서버 메모</h3><p>Discord 관리자는 대화 채널에서 ‘헤이엘아 서버 기억해 정기 모임은 토요일입니다’처럼 보낼 수 있습니다. 서버에 맞춤 호출어가 있다면 그 말로 시작하세요. 저장 확인도 채널에 표시되므로 공개할 내용만 입력하세요.</p></div></div>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>환영 채널을 연결한 뒤</h3><p>입장 인사는 회원이 직접 <a class="cmdref" href="#cmd-개인정보-입장인사">/개인정보 입장인사</a>로 신청해야 게시됩니다. 퇴장 안내도 회원이 별도로 허용해야 합니다.</p><a class="more" href="#privacy">개인정보와 알림 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#publishing"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>뉴스 검수와 게시</span></a><a href="#support"><span><small>다음</small>삭제 요청과 문제 해결</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article>
+<article id="support" data-role="admin" data-label="삭제 요청과 문제 해결" data-keywords="가입 운영 문의 도움말 오류 해결 삭제 요청"><div class="heading"><h2>삭제 요청과 문제 해결</h2><button type="button" class="share icon-btn onlyjs" aria-label="이 안내 링크 복사" title="이 안내 링크 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .2l3-3a4.6 4.6 0 0 0-6.5-6.5L12 5.2M14 11a5 5 0 0 0-7-.2l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/></svg></button></div><p class="lead">삭제 요청 처리와 자주 묻는 문제를 확인하세요. 개인정보나 주문 내역은 공개 채널에 붙여 넣지 마세요.</p>
+<section class="block"><h3>서버 관리자의 추가 삭제 요청 처리</h3><ol class="steps"><li data-number="1"><h4><a class="cmdref" href="#cmd-개인정보-요청목록">/개인정보 요청목록</a>에서 접수 건을 확인합니다.</h4><p>접수가 오래된 순서대로 한 페이지에 최대 20건이 나옵니다. 처리할 계정 번호와 접수 시각을 확인하세요.</p></li><li data-number="2"><h4>추가로 확인할 자료와 사본을 처리합니다.</h4><p>서버에 남은 글과 첨부, 운영진이 보관한 사본을 확인하세요. 봇 운영자의 조치가 필요하면 개인정보 처리방침의 문의처로 연락하세요.</p></li><li data-number="3"><h4><a class="cmdref" href="#cmd-개인정보-처리완료">/개인정보 처리완료</a>로 접수를 닫습니다.</h4><p>해당 계정번호를 입력하고 처리확인을 ‘참’으로 선택합니다. 이 명령은 접수 상태만 닫으므로 실제 삭제와 확인 작업을 먼저 끝내야 합니다.</p></li></ol></section>
+<section class="block"><h3>증상별 확인 순서</h3><dl class="info"><div><dt>명령이 보이지 않음</dt><dd>서버 안에서 /를 입력해 HEYEL을 선택합니다. 명령 이용 권한과 채널 접근 권한을 확인하세요.</dd></div><div><dt>기능이 꺼져 있음</dt><dd><a class="cmdref" href="#cmd-설정-확인">/설정 확인</a>에서 기능과 대상 채널을 봅니다. 담당자가 기능별 설정을 저장하고 <a class="cmdref" href="#cmd-설정-점검">/설정 점검</a>을 실행합니다.</dd></div><div><dt>패널이 응답하지 않음</dt><dd>설정이 바뀌었다면 개인 화면을 다시 엽니다. 원본 패널이 없어졌다면 해당 채널에서 패널을 새로 설치하세요.</dd></div><div><dt>역할 지급 실패</dt><dd>현재 역할과 가입 단계를 확인한 뒤 헤이엘의 역할 관리 권한과 역할 순서를 점검합니다.</dd></div><div><dt>상점에 주문이 안 보임</dt><dd>구매한 서버에서 <a class="cmdref" href="#cmd-내구매내역">/내구매내역</a>을 먼저 확인하고 주문번호를 운영진에게 비공개로 전달하세요.</dd></div></dl></section>
+<div class="callout ok"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M8 12l3 3 5-6"/></svg><div><h3>봇 운영자에게 문의하기</h3><p><a class="cmdref" href="#cmd-개인정보-처리방침">/개인정보 처리방침</a>에서 문의 방법을 확인하세요. 발생 시각, 사용한 명령과 오류 번호가 있으면 함께 적고, 다른 회원의 정보와 불필요한 화면 내용은 가려 주세요.</p><a class="more" href="privacy.html">개인정보 처리방침 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></div>
+<nav class="adjacent" aria-label="이전 및 다음 안내"><a href="#channels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span><small>이전</small>환영·음성·통계·챗봇</span></a><a href="#commands"><span><small>다음</small>명령어 모음</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></article></div>
+    </div>
+    <section id="commands" aria-labelledby="cmd-title" tabindex="-1">
+      <h2 id="cmd-title">명령어 모음</h2>
+      <p class="lead">서버 채팅창에서 /를 입력하고 HEYEL을 선택하세요. 명령어를 펼치면 입력 항목과 연결된 사용법이 나옵니다.</p>
+      <div class="filters onlyjs" aria-label="명령어 분류" role="group">
+        <button data-filter="all" aria-pressed="true">전체 <b>77</b></button>
+        <button data-filter="member" aria-pressed="false">회원 <b>21</b></button>
+        <button data-filter="settings" aria-pressed="false">설정 <b>23</b></button>
+        <button data-filter="admin" aria-pressed="false">운영진 <b>33</b></button>
+      </div>
+      <div class="cmdlist"><div class="entry" id="cmd-출석정보" data-command="출석정보" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/출석정보</strong><span class="desc">내 출석/포인트/추첨권 정보를 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>member<span>선택</span></dt><dd>사용자</dd></div></dl><a class="more" href="#attendance">출석과 미션 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석정보 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석미션" data-command="출석미션" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/출석미션</strong><span class="desc">오늘의 미션 인증을 신청합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#attendance">출석과 미션 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석미션 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석랭킹" data-command="출석랭킹" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/출석랭킹</strong><span class="desc">월간 출석 랭킹을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>month<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#attendance">출석과 미션 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석랭킹 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-미션결과" data-command="개인정보 미션결과" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 미션결과</strong><span class="desc">내 미션의 처리 상태와 반려 사유를 최근 순서로 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>페이지<span>선택</span></dt><dd>정수 · 1~9,999</dd></div></dl><a class="more" href="#attendance">출석과 미션 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 미션결과 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상점" data-command="상점" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/상점</strong><span class="desc">공개 상점으로 이동합니다. 담당자는 패널 설치와 갱신도 가능합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#shop">포인트 상점 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상점 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석상점" data-command="출석상점" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/출석상점</strong><span class="desc">공개 상점으로 이동합니다. 관리자는 상점 패널을 설치하거나 갱신합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#shop">포인트 상점 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석상점 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-내구매내역" data-command="내구매내역" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/내구매내역</strong><span class="desc">이 서버에서 구매한 상품과 전달·환불 상태를 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#shop">포인트 상점 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/내구매내역 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-게임소식" data-command="게임소식" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/게임소식</strong><span class="desc">수집된 최근 공식 게임 소식을 검색합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>게임<span>선택</span></dt><dd>원신 · 붕괴: 스타레일 · 젠레스 존 제로 · 붕괴3rd</dd></div><div><dt>기간<span>선택</span></dt><dd>최근 7일 · 최근 30일 · 최근 90일 · 전체</dd></div><div><dt>분류<span>선택</span></dt><dd>버전 업데이트 · 점검 · 신규 캐릭터 · 신규 스토리 · 신규 지역 · 신규 게임 모드 · 이벤트 · 픽업 및 모집 · 복귀 이벤트 · 보상 · 쿠폰 · 오류 수정 · 밸런스 조정 · 편의성 개선 · 특별 방송 · 콜라보 · 굿즈 및 오프라인 행사 · 장애 · 서비스 운영 변경 · 서비스 종료 · 단순 홍보</dd></div><div><dt>중요도<span>선택</span></dt><dd>1 이상 · 2 이상 · 3 이상 · 4 이상 · 5만</dd></div></dl><a class="more" href="#news">게임 소식과 쿠폰 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/게임소식 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-이벤트일정" data-command="이벤트일정" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/이벤트일정</strong><span class="desc">날짜가 확인된 공식 이벤트 일정을 표시합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>게임<span>선택</span></dt><dd>원신 · 붕괴: 스타레일 · 젠레스 존 제로 · 붕괴3rd</dd></div><div><dt>상태<span>선택</span></dt><dd>진행 중 · 시작 예정 · 종료 임박</dd></div></dl><a class="more" href="#news">게임 소식과 쿠폰 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/이벤트일정 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-쿠폰" data-command="쿠폰" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/쿠폰</strong><span class="desc">공식 원문에서 확인된 게임 쿠폰을 표시합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>게임<span>선택</span></dt><dd>원신 · 붕괴: 스타레일 · 젠레스 존 제로 · 붕괴3rd</dd></div></dl><a class="more" href="#news">게임 소식과 쿠폰 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/쿠폰 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-기억저장" data-command="개인정보 기억저장" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 기억저장</strong><span class="desc">공개 답변에 넣지 않는 개인 메모를 최대 180일 보관합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>내용<span class="required">필수</span></dt><dd>텍스트 · 1~400자</dd></div></dl><a class="more" href="#chat">AI 챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 기억저장 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-기억목록" data-command="개인정보 기억목록" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 기억목록</strong><span class="desc">내 개인 기억을 최근 순으로 나만 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>페이지<span>선택</span></dt><dd>정수 · 1~9,999</dd></div></dl><a class="more" href="#chat">AI 챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 기억목록 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-기억삭제" data-command="개인정보 기억삭제" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 기억삭제</strong><span class="desc">이 서버의 내 개인 기억을 지웁니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#chat">AI 챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 기억삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-웹검색" data-command="개인정보 웹검색" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 웹검색</strong><span class="desc">대화 중 외부 검색 허용 여부를 정합니다. 현재 외부 검색은 꺼져 있습니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>허용<span class="required">필수</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#chat">AI 챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 웹검색 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-조회" data-command="개인정보 조회" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 조회</strong><span class="desc">이 서버에 저장한 내 정보의 종류와 개수를 나만 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 조회 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-입장인사" data-command="개인정보 입장인사" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 입장인사</strong><span class="desc">이 서버의 환영 채널에 내 입장 인사를 한 번 게시합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 입장인사 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-알림설정" data-command="개인정보 알림설정" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 알림설정</strong><span class="desc">퇴장·순위·당첨 공개와 미션 반려 개인 메시지를 각각 선택합니다. 기본은 모두 꺼짐입니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>항목<span class="required">필수</span></dt><dd>퇴장 안내 · 출석 순위 · 당첨 발표 · 미션 반려 DM</dd></div><div><dt>허용<span class="required">필수</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 알림설정 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-대화삭제" data-command="개인정보 대화삭제" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 대화삭제</strong><span class="desc">이 서버에서 본인과 연결된 봇 대화 내역을 삭제합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 대화삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-삭제" data-command="개인정보 삭제" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 삭제</strong><span class="desc">일부 내 정보를 즉시 삭제하고, 나머지 자료는 관리자에게 삭제를 요청합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-이용약관" data-command="이용약관" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/이용약관</strong><span class="desc">HEYEL(헤이엘) 이용약관을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/이용약관 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-처리방침" data-command="개인정보 처리방침" data-group="member"><details><summary><span class="cmdintro"><span class="tag member">회원</span><strong>/개인정보 처리방침</strong><span class="desc">HEYEL(헤이엘) 개인정보 처리방침과 문의 방법을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#privacy">개인정보와 알림 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 처리방침 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-시작" data-command="설정 시작" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 시작</strong><span class="desc">처음 사용하는 서버의 설정 안내를 엽니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 시작 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-확인" data-command="설정 확인" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 확인</strong><span class="desc">이 서버의 현재 기능 및 연결된 채널을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 확인 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-점검" data-command="설정 점검" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 점검</strong><span class="desc">설정 누락, 삭제된 채널, 봇 권한을 점검합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 점검 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-기능" data-command="설정 기능" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 기능</strong><span class="desc">이 서버에서 특정 기능을 켜거나 끕니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>기능<span class="required">필수</span></dt><dd>환영 · 음성 · 역할 · 규칙 · 가입 · 출석 · 통계 · 공지 · 파티 · 뉴스 · 챗봇</dd></div><div><dt>사용<span class="required">필수</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 기능 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-연결해제" data-command="설정 연결해제" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 연결해제</strong><span class="desc">설정된 채널 또는 역할 연결을 해제합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>항목<span class="required">필수</span></dt><dd>텍스트 · 1~50자</dd></div></dl><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 연결해제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-운영진" data-command="설정 운영진" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 운영진</strong><span class="desc">미션 검수·뉴스 검수·포인트·신청서 조회 담당 역할을 지정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>용도<span class="required">필수</span></dt><dd>미션 검수 · 뉴스 검수 · 포인트 관리 · 가입 신청서 조회</dd></div><div><dt>역할<span>선택</span></dt><dd>역할</dd></div></dl><a class="more" href="#setup">서버 설정 시작하기 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 운영진 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-규칙" data-command="설정 규칙" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 규칙</strong><span class="desc">규칙 내용과 동의 후 지급할 역할을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>내용<span class="required">필수</span></dt><dd>텍스트 · 1~4,000자</dd></div><div><dt>지원자역할<span class="required">필수</span></dt><dd>역할</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 규칙 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-가입" data-command="설정 가입" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 가입</strong><span class="desc">가입 신청서 채널·기록 채널·가입 단계 역할을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>신청채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>기록채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>기본역할<span class="required">필수</span></dt><dd>역할</dd></div><div><dt>지원자역할<span class="required">필수</span></dt><dd>역할</dd></div><div><dt>임시역할<span class="required">필수</span></dt><dd>역할</dd></div><div><dt>역할수령채널<span>선택</span></dt><dd>채널</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 가입 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-가입질문" data-command="설정 가입질문" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 가입질문</strong><span class="desc">가입 질문을 1~5개 등록합니다. | 기호로 구분하고 선택 질문 앞에는 ?를 넣습니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>질문<span class="required">필수</span></dt><dd>텍스트 · 1~250자</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 가입질문 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-가입역할" data-command="설정 가입역할" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 가입역할</strong><span class="desc">가입 때 선택할 역할을 등록합니다. 미지정 시 기본 회원 역할만 지급합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>그룹<span class="required">필수</span></dt><dd>선택 역할 · 동시 선택 제외 역할 · 항상 지급</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 가입역할 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-규칙패널생성" data-command="규칙패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/규칙패널생성</strong><span class="desc">서버 규칙 패널을 현재 채널에 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/규칙패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-입부신청서패널생성" data-command="입부신청서패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/입부신청서패널생성</strong><span class="desc">가입 신청서 패널을 현재 채널에 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/입부신청서패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-신규가입역할패널생성" data-command="신규가입역할패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/신규가입역할패널생성</strong><span class="desc">신규 가입자 전용 역할 수령 패널을 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/신규가입역할패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-입부신청서조회" data-command="입부신청서조회" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/입부신청서조회</strong><span class="desc">특정 유저의 가입 신청서 기록을 조회합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>member<span class="required">필수</span></dt><dd>사용자</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/입부신청서조회 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-입부신청서목록" data-command="입부신청서목록" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/입부신청서목록</strong><span class="desc">최근 가입 신청서 목록을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>limit<span>선택</span></dt><dd>정수</dd></div></dl><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/입부신청서목록 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-입부신청서내보내기" data-command="입부신청서내보내기" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/입부신청서내보내기</strong><span class="desc">일괄 다운로드는 중단됐습니다. 신청서 개별 조회 방법을 안내합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#onboarding">가입과 신청서 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/입부신청서내보내기 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-역할" data-command="설정 역할" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 역할</strong><span class="desc">기본 회원 역할과 게임 구분에 쓸 역할을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>기본역할<span class="required">필수</span></dt><dd>역할</dd></div><div><dt>활동역할<span>선택</span></dt><dd>역할</dd></div><div><dt>미활동역할<span>선택</span></dt><dd>역할</dd></div><div><dt>카테고리<span>선택</span></dt><dd>텍스트 · 1~50자</dd></div></dl><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 역할 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-카테고리추가" data-command="카테고리추가" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/카테고리추가</strong><span class="desc">게임 역할 카테고리를 추가합니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>이름<span class="required">필수</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/카테고리추가 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-카테고리삭제" data-command="카테고리삭제" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/카테고리삭제</strong><span class="desc">게임 역할 카테고리를 삭제합니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>이름<span class="required">필수</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/카테고리삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-게임추가" data-command="게임추가" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/게임추가</strong><span class="desc">카테고리에 게임 역할을 추가합니다(이모지 선택)</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>카테고리<span class="required">필수</span></dt><dd>텍스트</dd></div><div><dt>역할<span class="required">필수</span></dt><dd>역할</dd></div><div><dt>이모지<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/게임추가 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-게임삭제" data-command="게임삭제" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/게임삭제</strong><span class="desc">카테고리에서 게임 역할을 삭제합니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>카테고리<span class="required">필수</span></dt><dd>텍스트</dd></div><div><dt>역할<span class="required">필수</span></dt><dd>역할</dd></div></dl><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/게임삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-게임패널생성" data-command="게임패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/게임패널생성</strong><span class="desc">공용 게임 역할 패널(고정)을 생성합니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/게임패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-게임패널갱신" data-command="게임패널갱신" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/게임패널갱신</strong><span class="desc">공용 게임 역할 패널(고정) 내용을 최신으로 갱신합니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/게임패널갱신 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-호요게임역할동기화" data-command="호요게임역할동기화" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/호요게임역할동기화</strong><span class="desc">전체 회원의 호요버스 게임 구분 역할을 현재 게임 역할에 맞춥니다</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#roles">게임 역할 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/호요게임역할동기화 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-출석" data-command="설정 출석" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 출석</strong><span class="desc">출석 점수, 미션 점수와 선택적인 검수 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>출석점수<span>선택</span></dt><dd>정수 · 0~100,000</dd></div><div><dt>미션점수<span>선택</span></dt><dd>정수 · 0~100,000</dd></div><div><dt>검수채널<span>선택</span></dt><dd>채널</dd></div><div><dt>검수역할<span>선택</span></dt><dd>역할</dd></div></dl><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 출석 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석패널생성" data-command="출석패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/출석패널생성</strong><span class="desc">월간 출석 패널을 현재 채널에 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석추첨" data-command="출석추첨" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/출석추첨</strong><span class="desc">월간 보급 추첨을 실행합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>당첨자수<span>선택</span></dt><dd>정수 · 1~10</dd></div><div><dt>month<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석추첨 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-지급완료" data-command="개인정보 지급완료" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/개인정보 지급완료</strong><span class="desc">해당 월의 추첨 보상을 모두 지급한 날부터 90일 후 기록을 정리합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>추첨월<span class="required">필수</span></dt><dd>텍스트</dd></div><div><dt>전체지급완료<span class="required">필수</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 지급완료 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석기록내보내기" data-command="출석기록내보내기" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/출석기록내보내기</strong><span class="desc">일괄 다운로드는 중단됐습니다. 출석 기록 개별 조회 방법을 안내합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석기록내보내기 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-출석미션테스트초기화" data-command="출석미션테스트초기화" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/출석미션테스트초기화</strong><span class="desc">오늘의 미션 기록을 초기화합니다. 승인한 미션의 포인트도 회수될 수 있습니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>member<span>선택</span></dt><dd>사용자</dd></div></dl><a class="more" href="#rewards">미션 검수와 추첨 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/출석미션테스트초기화 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-상점" data-command="설정 상점" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 상점</strong><span class="desc">추첨권 기본 조건과 운영진용 주문 알림 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>가격<span>선택</span></dt><dd>정수 · 1~1,000,000</dd></div><div><dt>월한도<span>선택</span></dt><dd>정수 · 1~1,000</dd></div><div><dt>최소출석일<span>선택</span></dt><dd>정수 · 0~31</dd></div><div><dt>주문채널<span>선택</span></dt><dd>채널</dd></div><div><dt>알림해제<span>선택</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 상점 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상점패널생성" data-command="상점패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상점패널생성</strong><span class="desc">현재 채널 또는 선택한 채널에 포인트 상점 패널을 설치합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>채널<span>선택</span></dt><dd>채널</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상점패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상점관리" data-command="상점관리" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상점관리</strong><span class="desc">상품 등록·수정·판매 중지와 전달 대기 주문을 관리합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상점관리 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상품등록" data-command="상품등록" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상품등록</strong><span class="desc">관리자가 전달하는 상품을 포인트 상점에 등록합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>이름<span class="required">필수</span></dt><dd>텍스트 · 1~60자</dd></div><div><dt>가격<span class="required">필수</span></dt><dd>정수 · 1~1,000,000</dd></div><div><dt>설명<span>선택</span></dt><dd>텍스트 · 0~500자</dd></div><div><dt>재고<span>선택</span></dt><dd>정수 · -1~1,000,000</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상품등록 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상품수정" data-command="상품수정" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상품수정</strong><span class="desc">상품 번호로 이름·가격·설명·재고·판매 상태를 변경합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>상품번호<span class="required">필수</span></dt><dd>텍스트</dd></div><div><dt>이름<span>선택</span></dt><dd>텍스트 · 1~60자</dd></div><div><dt>가격<span>선택</span></dt><dd>정수 · 1~1,000,000</dd></div><div><dt>설명<span>선택</span></dt><dd>텍스트 · 0~500자</dd></div><div><dt>재고<span>선택</span></dt><dd>정수 · -1~1,000,000</dd></div><div><dt>판매중<span>선택</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상품수정 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상품삭제" data-command="상품삭제" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상품삭제</strong><span class="desc">상품을 판매 목록에서 삭제합니다. 구매 기록은 보관합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>상품번호<span class="required">필수</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상품삭제 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-상점주문" data-command="상점주문" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/상점주문</strong><span class="desc">전달 대기 주문 목록 또는 특정 주문을 조회·처리합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>주문번호<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/상점주문 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-포인트지급" data-command="포인트지급" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/포인트지급</strong><span class="desc">회원에게 출석 보급 포인트를 지급합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>대상<span class="required">필수</span></dt><dd>사용자</dd></div><div><dt>포인트<span class="required">필수</span></dt><dd>정수</dd></div><div><dt>사유<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/포인트지급 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-포인트차감" data-command="포인트차감" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/포인트차감</strong><span class="desc">회원의 출석 보급 포인트를 차감합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>대상<span class="required">필수</span></dt><dd>사용자</dd></div><div><dt>포인트<span class="required">필수</span></dt><dd>정수</dd></div><div><dt>사유<span>선택</span></dt><dd>텍스트</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/포인트차감 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-포인트기록" data-command="포인트기록" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/포인트기록</strong><span class="desc">회원의 최근 포인트 기록을 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>대상<span class="required">필수</span></dt><dd>사용자</dd></div><div><dt>개수<span>선택</span></dt><dd>정수</dd></div></dl><a class="more" href="#orders">상품과 주문 관리 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/포인트기록 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-공지" data-command="설정 공지" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 공지</strong><span class="desc">공지 기능과 기본 공지 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>기본채널<span class="required">필수</span></dt><dd>채널</dd></div></dl><a class="more" href="#announcements">공지와 파티 패널 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 공지 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-파티" data-command="설정 파티" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 파티</strong><span class="desc">파티 모집 글을 올릴 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>모집채널<span class="required">필수</span></dt><dd>채널</dd></div></dl><a class="more" href="#announcements">공지와 파티 패널 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 파티 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-공지패널" data-command="공지패널" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/공지패널</strong><span class="desc">관리자 전용 공지 작성 패널을 엽니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#announcements">공지와 파티 패널 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/공지패널 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-파티모집패널생성" data-command="파티모집패널생성" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/파티모집패널생성</strong><span class="desc">파티 모집 패널을 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>패널채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>모집글채널<span class="required">필수</span></dt><dd>채널</dd></div></dl><a class="more" href="#announcements">공지와 파티 패널 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/파티모집패널생성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-파티모집패널재설치" data-command="파티모집패널재설치" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/파티모집패널재설치</strong><span class="desc">현재 설정된 파티 모집 패널을 다시 맨 아래에 생성합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#announcements">공지와 파티 패널 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/파티모집패널재설치 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-뉴스" data-command="설정 뉴스" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 뉴스</strong><span class="desc">공식 뉴스 검수 채널, 게시 포럼과 검수 역할을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>검수채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>게시포럼<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>검수역할<span>선택</span></dt><dd>역할</dd></div></dl><a class="more" href="#publishing">뉴스 검수와 게시 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 뉴스 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-뉴스알림" data-command="설정 뉴스알림" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 뉴스알림</strong><span class="desc">게임 소식의 알림 역할을 지정하거나 해제합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>게임<span class="required">필수</span></dt><dd>원신 · 붕괴: 스타레일 · 젠레스 존 제로 · 붕괴3rd</dd></div><div><dt>역할<span>선택</span></dt><dd>역할</dd></div></dl><a class="more" href="#publishing">뉴스 검수와 게시 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 뉴스알림 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-뉴스게시" data-command="설정 뉴스게시" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 뉴스게시</strong><span class="desc">뉴스를 관리자 승인 후 게시하거나 GPT 검수 후 자동으로 게시합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>방식<span class="required">필수</span></dt><dd>자동게시 · 관리자 승인</dd></div></dl><a class="more" href="#publishing">뉴스 검수와 게시 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 뉴스게시 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-소식시스템상태" data-command="소식시스템상태" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/소식시스템상태</strong><span class="desc">게임 소식 수집·AI·DB·포럼 상태를 확인합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><p>추가 입력 항목이 없습니다.</p><a class="more" href="#publishing">뉴스 검수와 게시 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/소식시스템상태 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-환영" data-command="설정 환영" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 환영</strong><span class="desc">새 회원 환영 채널과 문구를 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>문구<span>선택</span></dt><dd>텍스트 · 1~1,800자</dd></div></dl><a class="more" href="#channels">환영·음성·통계·챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 환영 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-음성" data-command="설정 음성" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 음성</strong><span class="desc">임시 음성방 입장 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>입장채널<span class="required">필수</span></dt><dd>채널</dd></div></dl><a class="more" href="#channels">환영·음성·통계·챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 음성 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-통계" data-command="설정 통계" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 통계</strong><span class="desc">인원수·봇 수·날짜 등을 표시할 채널을 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>인원채널<span>선택</span></dt><dd>채널</dd></div><div><dt>봇채널<span>선택</span></dt><dd>채널</dd></div><div><dt>날짜채널<span>선택</span></dt><dd>채널</dd></div><div><dt>활동일채널<span>선택</span></dt><dd>채널</dd></div><div><dt>기준일<span>선택</span></dt><dd>텍스트 · 10~10자</dd></div></dl><a class="more" href="#channels">환영·음성·통계·챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 통계 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-챗봇" data-command="설정 챗봇" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 챗봇</strong><span class="desc">HEYEL 대화 채널을 설정합니다. 호출어를 비우면 기본 호출어를 사용합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>대화채널<span class="required">필수</span></dt><dd>채널</dd></div><div><dt>호출어<span>선택</span></dt><dd>텍스트 · 1~20자</dd></div></dl><a class="more" href="#channels">환영·음성·통계·챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 챗봇 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-설정-챗봇안내" data-command="설정 챗봇안내" data-group="settings"><details><summary><span class="cmdintro"><span class="tag settings">설정</span><strong>/설정 챗봇안내</strong><span class="desc">챗봇이 안내할 이 서버의 정보와 마인크래프트 정보를 설정합니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>안내<span>선택</span></dt><dd>텍스트 · 0~1,800자</dd></div><div><dt>마인크래프트<span>선택</span></dt><dd>텍스트 · 0~1,500자</dd></div></dl><a class="more" href="#channels">환영·음성·통계·챗봇 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/설정 챗봇안내 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-요청목록" data-command="개인정보 요청목록" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/개인정보 요청목록</strong><span class="desc">서버 추가 삭제 요청을 오래된 순서대로 봅니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>페이지<span>선택</span></dt><dd>정수 · 1~9,999</dd></div></dl><a class="more" href="#support">삭제 요청과 문제 해결 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 요청목록 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div>
+<div class="entry" id="cmd-개인정보-처리완료" data-command="개인정보 처리완료" data-group="admin"><details><summary><span class="cmdintro"><span class="tag admin">운영진</span><strong>/개인정보 처리완료</strong><span class="desc">추가 자료와 사본을 처리한 뒤 요청을 닫습니다. 자료를 직접 삭제하지는 않습니다.</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="cmd-body"><dl class="fields"><div><dt>계정번호<span class="required">필수</span></dt><dd>텍스트</dd></div><div><dt>처리확인<span class="required">필수</span></dt><dd>참 또는 거짓</dd></div></dl><a class="more" href="#support">삭제 요청과 문제 해결 사용법 보기 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></details><button type="button" class="copy icon-btn onlyjs" aria-label="/개인정보 처리완료 명령어 복사" title="명령어 복사"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2Zm5-4q0-1-2-1H5q-2 0-2 2v8q0 2 2 2"/></svg></button></div></div>
+    </section>
+  </div>
+</main>
+<footer>
+ <div class="wrap bottom">
+   <span><strong>HEYEL</strong> · 헤이엘 사용 안내서</span>
+   <a href="index.html">이용약관</a><a href="privacy.html">개인정보 처리방침</a>
+   <a href="#top" id="up">맨 위로 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+ </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<template id="moon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></svg></template><template id="sun"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></template>
+<script>(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const input = $('#query'), reader = $('#reader'), commands = $('#commands');
+  const content = $('#content'), tabs = $$('.tabs a'), chapters = $('#chapters');
+  const toggle = $('.toc-toggle'), results = $('#results'), matches = $('#matches');
+  const pages = $$('.articles article'), entries = $$('.entry');
+  const filters = $$('.filters button');
+  const normal = text => text.normalize('NFC').toLowerCase().replace(/[\s/·_-]/g, '');
+  const topics = pages.map(page => ({
+    page, edge: $('.side-link[href="#' + page.id + '"]'),
+    name: normal(page.dataset.label + page.dataset.keywords + $('h2', page).textContent),
+    body: normal($$('.lead,.route,.block,.callout h3,.callout p,.related',page).map(el => el.textContent).join(' '))
+  }));
+  const items = entries.map(entry => ({
+    entry, name: normal(entry.dataset.command),
+    text: normal($('.desc', entry).textContent + ' ' + ($('.fields', entry)?.textContent || ''))
+  }));
+  const here = () => {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; }
+  };
+  const mark = (a, active) => {
+    if (active) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  };
+  function theme(dark) {
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const btn = $('#theme');
+    btn.title = dark ? '밝은 화면으로 전환' : '어두운 화면으로 전환';
+    btn.setAttribute('aria-label', btn.title);
+    btn.replaceChildren($(dark ? '#sun' : '#moon').content.cloneNode(true));
+  }
+  theme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+  $('#theme').addEventListener('click', () => theme(root.dataset.theme === 'light'));
+  const scrollState = () => root.classList.toggle('scrolled', input.getBoundingClientRect().bottom < 25);
+  window.addEventListener('scroll',scrollState,{passive:true});
+  function focusSearch() {
+    window.scrollTo(0,0);
+    input.focus({preventScroll:true});
+    input.select();
+  }
+  $('#search-go').addEventListener('click',focusSearch);
+  function filter(group) {
+    filters.forEach(btn => btn.setAttribute('aria-pressed', String(group === btn.dataset.filter)));
+    entries.forEach(e => e.hidden = group !== 'all' && e.dataset.group !== group);
+  }
+  filters.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
+  function move(element) {
+    element.focus({preventScroll:true});
+    element.scrollIntoView({block:'start'});
+  }
+  function draw(id, navigate) {
+    const target = entries.find(e => e.id === id);
+    const catalog = !!target || id === 'commands';
+    const current = pages.find(a => a.id === id) || pages[0];
+    const role = current.dataset.role;
+    input.value = '';
+    $('#clear').hidden = true;
+    $('.search kbd').hidden = false;
+    toggle.setAttribute('aria-expanded','false');
+    results.hidden = true;
+    commands.hidden = !catalog;
+    reader.hidden = catalog;
+    filter('all');
+    entries.forEach(e => $('details',e).open = e === target);
+    for (const {page, edge} of topics) {
+      page.hidden = page !== current;
+      mark(edge, page === current);
+    }
+    $$('.group',chapters).forEach(g => g.hidden = g.dataset.role !== role);
+    tabs.forEach(a => mark(a, a.dataset.tab === (catalog ? 'commands' : role)));
+    $('.toc-toggle span').textContent = '목차  ·  ' + current.dataset.label;
+    if (navigate) {
+      if (target) move($('summary', target));
+      else move(content);
+    }
+    scrollState();
+  }
+  function search() {
+    const raw = input.value.trim();
+    const q = normal(raw);
+    const onlyCmd = raw.startsWith('/');
+    if (!raw) { draw(here(),false); return; }
+    $('#clear').hidden = false;
+    $('.search kbd').hidden = true;
+    reader.hidden = true;
+    results.hidden = false;
+    tabs.forEach(a => mark(a,false));
+    const haveNames = onlyCmd && items.some(i => i.name.startsWith(q));
+    let count = 0;
+    for (const {entry, name, text} of items) {
+      const hit = haveNames ? name.startsWith(q) : name.includes(q) || (!onlyCmd && text.includes(q));
+      entry.hidden = !hit;
+      if (hit) count++;
+    }
+    const list = onlyCmd ? [] : topics.filter(o => o.name.includes(q) || o.body.includes(q))
+      .sort((a,b) => Number(b.name.includes(q)) - Number(a.name.includes(q)));
+    matches.replaceChildren();
+    for (const {page,edge} of list) {
+      const row = document.createElement('a');
+      row.href = edge.getAttribute('href');
+      row.className = 'result-item';
+      const tag = document.createElement('span');
+      tag.className = 'tag ' + page.dataset.role;
+      tag.textContent = page.dataset.role === 'member' ? '회원' : '운영진';
+      const name = document.createElement('strong');
+      name.textContent = $('h2',page).textContent;
+      row.append(tag, name, $('.adjacent a:last-child svg',page).cloneNode(true));
+      matches.append(row);
+    }
+    matches.hidden = !list.length;
+    $('#summary').textContent = '기능 안내 ' + list.length + '개  ·  명령어 ' + count + '개';
+    $('#empty').hidden = !!(list.length + count);
+    commands.hidden = !count;
+  }
+  input.addEventListener('input',search);
+  $('#clear').addEventListener('click',() => {draw(here(),false);input.focus();});
+  $('#cancel').addEventListener('click',() => draw(here(),true));
+  toggle.addEventListener('click',() => toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded') !== 'true')));
+  document.addEventListener('keydown',e => {
+    if (e.isComposing || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === '/' && document.activeElement !== input) {
+      e.preventDefault();
+      focusSearch();
+    } else if (e.key === 'Enter' && document.activeElement === input && !results.hidden) {
+      e.preventDefault();
+      move(content);
+    } else if (e.key === 'Escape') {
+      if (!results.hidden) { draw(here(),false); input.focus(); }
+      else { toggle.setAttribute('aria-expanded','false'); input.blur(); }
+    }
+  });
+  let toastId;
+  function toast(message) {
+    const box = $('.toast');
+    box.textContent = message;
+    clearTimeout(toastId);
+    toastId = setTimeout(() => {box.textContent = '';},2200);
+  }
+  async function copy(btn) {
+    const share = btn.classList.contains('share');
+    const value = share ? location.href.split('#')[0] + '#' + btn.closest('article').id :
+                    '/' + btn.closest('.entry').dataset.command;
+    try {
+      await navigator.clipboard.writeText(value);
+      toast(share ? '안내 링크를 복사했어요.' : '명령어를 복사했어요.');
+    } catch {
+      window.prompt('아래 내용을 선택해 복사하세요.',value);
+    }
+  }
+  document.addEventListener('click',e => {
+    const btn = e.target.closest('.share,.copy');
+    if (btn) {copy(btn);return;}
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const id = a.getAttribute('href').slice(1);
+    if (id === 'content' || id === 'top') {
+      e.preventDefault();
+      if (id === 'top') window.scrollTo(0,0); else move(content);
+      return;
+    }
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    if (id !== here()) history.pushState(null,'','#'+id);
+    draw(id,true);
+  });
+  window.addEventListener('popstate', () => draw(here(),!!here()));
+  window.addEventListener('hashchange', () => draw(here(),!!here()));
+  root.classList.add('js');
+  draw(here(),false);
+  if (here()) requestAnimationFrame(() => draw(here(),true));
+})();
+</script>
+</body>
+</html>
