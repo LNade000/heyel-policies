@@ -18,7 +18,8 @@ PAGES = {"terms.html": "index.html", "privacy.html": "privacy.html"}
 OPERATOR = "HEYEL 운영자 (Nade)"
 SOURCES = frozenset({"guide.html", "index.html", "privacy.html"})
 CF_FILES = frozenset({"guide.html", "terms.html", "privacy.html", "_headers", "_redirects", "404.html"})
-GUIDE_JS = "vjxKdcb1VQv6DHUUiqhoUYRG6/vzMKgYDX/rSsYlxLk="
+GUIDE_JS = "hW0sAY7dNQvL4ytANmljZQLMr+IAwOJh0UsyVF3+cZ0="
+GUIDE_SITES = {"https://bot.bylnade.com/", "https://news.bylnade.com/"}
 # Only the already published operator and Discord privacy contact addresses.
 CONTACTS = {"0c8289004142c949c657", "5f1c082a3a5800856c77"}
 PRIVATE = re.compile(
@@ -57,8 +58,14 @@ def validate(files, *, clean=False):
             js = doc.xpath('//script/text()')
             require(len(js) == len(doc.xpath('//script')) == 1 and digest(js[0]) == GUIDE_JS,
                     "안내서 스크립트 변경 검토 필요")
-            require(not re.search(r"@@\w+@@|\.pdf\b|https?://(?!www\.w3\.org/2000/svg)", source, re.I),
+            require(not re.search(r"@@\w+@@|\.pdf\b|https?://(?!www\.w3\.org/2000/svg|(?:bot|news)\.bylnade\.com/\")", source, re.I),
                     "안내서의 외부 주소 또는 미처리 항목 확인 필요")
+            for link in doc.xpath('//a[@href]'):
+                url = urlsplit(link.get('href'))
+                if url.scheme or url.netloc:
+                    require(link.get('href') in GUIDE_SITES and link.get('target') == '_blank'
+                            and {'noopener', 'noreferrer'} <= set(link.get('rel', '').split()),
+                            "안내서의 공식 사이트 링크 확인 필요")
         else:
             policies.append(doc)
             require(not doc.xpath('//script'), "정책 문서 스크립트 확인 필요")
