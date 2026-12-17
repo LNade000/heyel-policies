@@ -6,7 +6,7 @@
   <meta name="description" content="Discord 봇 HEYEL(헤이엘)이 처리하는 정보의 종류와 보관 기간, 공개 범위, 외부 전송 및 열람·삭제 방법을 안내합니다.">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-bZdMw8cEKVCxQFMfMZ0zxlBlrunlbfDCX2cB2cK8w7k='; base-uri 'none'; form-action 'none'">
   <title>HEYEL(헤이엘) 개인정보 처리방침</title>
   <style>
 :root{color-scheme:light;--ink:#172438;--muted:#536177;--line:#dce3ec;--blue:#234fa0;--paper:#fff;--soft:#f3f6fa}
@@ -70,7 +70,7 @@ h1{letter-spacing:-.045em}
 <main id="main">
 <h1>개인정보 처리방침</h1>
 <p>HEYEL이 처리하는 정보와 보관 기간, 내 정보를 확인하거나 삭제하는 방법을 안내합니다.</p>
-<p class="meta"><span class="badge">버전 1.0</span> 시행일 <time datetime="2026-12-15">2026년 12월 15일</time></p>
+<p class="meta"><span class="badge">버전 1.1</span> 시행일 <time datetime="2026-12-17">2026년 12월 17일</time></p>
 
 <div class="facts" aria-label="먼저 알아둘 사항">
 <div><strong><a href="#rights">이 서버에 저장된 내 정보</a></strong><code>/개인정보 조회</code>로 기록 종류와 건수, 허용한 알림을 확인하세요. <a href="#preferences">공개와 알림은 직접 선택</a>합니다.</div>
@@ -78,14 +78,14 @@ h1{letter-spacing:-.045em}
 <div><strong><a href="#external">AI에 전달되는 정보</a></strong>일반 대화의 답변은 국내 PC에서 생성하고 Discord에 표시합니다. 외부 웹 검색은 꺼져 있습니다. 공식 게임 소식은 국내에서 개인정보 검사를 통과한 글만 GPT에 보냅니다. 이미지와 이미지에서 추출한 글자는 보내지 않습니다. OpenAI의 모델 개선용 입력·출력 공유는 꺼져 있습니다.</div>
 <div><strong><a href="#delete">삭제와 문의</a></strong><code>/개인정보 삭제</code>는 일부 기록을 지우고 나머지는 확인을 요청합니다. 서버를 떠난 뒤에는 <a href="#controller">이메일로 요청</a>하세요.</div>
 </div>
-<nav class="toc" aria-label="개인정보 처리방침 목차"><a href="#controller">운영자·범위</a><a href="#basis">처리 근거</a><a href="#stored">저장 정보</a><a href="#temporary">일시 사용</a><a href="#retention">보관·파기</a><a href="#external">외부 전송</a><a href="#overseas">국외 이전</a><a href="#ai">AI 이용</a><a href="#rights">내 정보 권리</a><a href="#security">안전조치</a><a href="#children">아동·청소년</a><a href="#website">문서 웹사이트</a><a href="#changes">변경·참고자료</a></nav>
+<nav class="toc" aria-label="개인정보 처리방침 목차"><a href="#controller">운영자·범위</a><a href="#basis">처리 근거</a><a href="#stored">저장 정보</a><a href="#temporary">일시 사용</a><a href="#retention">보관·파기</a><a href="#external">외부 전송</a><a href="#overseas">국외 이전</a><a href="#ai">AI 이용</a><a href="#rights">내 정보 권리</a><a href="#security">안전조치</a><a href="#children">아동·청소년</a><a href="#website">웹 서비스</a><a href="#changes">변경·참고자료</a></nav>
 <section id="controller"><h2>1. 운영자와 문의처</h2>
 <dl>
   <dt>개인정보처리자 및 보호책임자</dt><dd>HEYEL 운영자 (Nade)</dd>
   <dt>담당 업무</dt><dd>운영자가 개인정보 보호, 권리 요청 및 고충 처리를 직접 담당합니다.</dd>
   <dt>문의·열람·정정·삭제·처리정지·이의신청</dt><dd><a href="mailto:killnadefihgt@gmail.com">killnadefihgt@gmail.com</a></dd>
 </dl>
-<p>이 방침은 개인이 독립적으로 운영하는 Discord 봇 HEYEL(헤이엘)에 적용됩니다. 운영자는 대한민국에 있는 개인 PC에서 봇과 저장 자료를 직접 관리합니다. 서버 설정과 회원 기록은 서버별로 구분합니다. 공통으로 수집한 공식 게임 소식과 분석 결과는 여러 서버에서 사용하며, 검수와 게시 이력은 서버별로 관리합니다.</p>
+<p>이 방침은 개인이 독립적으로 운영하는 Discord 봇 HEYEL(헤이엘)과 <a href="#website">공식 문서, 게임 소식 및 운영 대시보드</a>에 적용됩니다. 운영자는 대한민국에 있는 개인 PC에서 봇과 저장 자료를 직접 관리합니다. 서버 설정과 회원 기록은 서버별로 구분합니다. 공통으로 수집한 공식 게임 소식과 분석 결과는 여러 서버에서 사용하며, 검수와 게시 이력은 서버별로 관리합니다.</p>
 <p>각 서버 관리자는 사용할 기능과 담당자, 채널 권한을 독립적으로 정합니다. 가입·미션·출석·보상 기능을 쓰는 경우 해당 서버에서 질문과 심사·지급 기준을 정합니다. 서버에서 별도로 보관하는 자료는 해당 서버가 관리합니다. 봇 운영자는 기능 제공과 저장소·백업·운영 기록 보호, 문의와 권리 요청 처리를 담당합니다. <a href="#rights">열람·삭제를 요청</a>하실 때 해당 서버와 기능을 알려 주세요.</p>
 </section>
 
@@ -236,6 +236,8 @@ h1{letter-spacing:-.045em}
 <dd><a href="https://discord.com/terms/local-laws/" rel="noreferrer">한국 이용자 안내</a>에 따르면 Discord Inc.가 한국 이용자의 Discord 서비스 정보를 관리합니다. 이용자가 직접 올린 자료 외에 HEYEL도 답변, 역할 변경 요청, 임시 음성방 이름과 이동 요청, 알림과 파일을 Discord에 보냅니다. <a href="https://discord.com/privacy" rel="noreferrer">Discord 개인정보 처리방침</a>에는 미국에서 처리·보관하고 이용자와 서비스 제공자의 위치에 따라 다른 나라에도 보관할 수 있다고 적혀 있습니다. <a href="https://support.discord.com/hc/en-us/articles/5431812448791-How-long-Discord-keeps-your-information" rel="noreferrer">Discord 보관 안내</a>에 따르면 메시지는 삭제하기 전까지 남을 수 있고, 데이터베이스 백업은 30~45일간 보관합니다. 이 백업 기간이 개별 메시지·첨부파일이나 채널 변경 기록의 삭제 시점을 뜻하지는 않습니다. 일부 공개 게시물은 180일~2년간 보관할 수 있고 법적 보존 의무가 있으면 더 길어질 수 있습니다. <a href="mailto:privacy@discord.com">Discord 개인정보 문의</a></dd>
 <dt>OpenAI OpCo, LLC · 공식 게임 소식 검수</dt>
 <dd>한국 소재 고객에게 적용되는 <a href="https://openai.com/policies/services-agreement/" rel="noreferrer">표준 약관</a>과 <a href="https://openai.com/policies/data-processing-addendum/" rel="noreferrer">개인정보 처리 부속 약정</a>은 고객을 대신해 처리하는 업무를 정합니다. HEYEL은 일반 API 주소로 요청합니다. <a href="https://developers.openai.com/api/docs/guides/data-residency" rel="noreferrer">지역별 지원 범위</a>에서 한국은 저장과 연산 조건이 다릅니다. 검수 요청이 국내에서만 처리된다고 보장할 수 없습니다. <a href="https://openai.com/policies/sub-processor-list/" rel="noreferrer">공개된 처리 업체와 국가 목록</a>에는 미국 등 여러 나라가 포함되며 요청별 처리·저장 국가는 확인되지 않았습니다. 응답 저장 옵션을 꺼도 악용 방지 기록에는 기본적으로 최대 30일 기준과 <a href="#external">6절의 예외</a>가 적용됩니다. <a href="https://privacy.openai.com/" rel="noreferrer">OpenAI 개인정보 보호센터</a></dd>
+<dt>Cloudflare, Inc. 및 GitHub, Inc. · 웹 서비스 제공</dt>
+<dd>웹페이지를 요청할 때 HTTPS를 통해 접속 정보가 전송됩니다. Cloudflare는 문서 제공과 뉴스·대시보드 연결을, GitHub는 기존 주소의 문서 제공을 담당합니다. 미국 등 해외에서 접속 정보가 처리될 수 있으며, 위치와 보관 기간은 서비스와 처리 목적에 따라 달라집니다. 국내 운영 DB의 보관 기간과는 다릅니다. <a href="#website">12절에서 사이트별 항목과 각 사업자의 개인정보 처리방침</a>을 확인할 수 있습니다.</dd>
 <dt>Google LLC · 개인 Gmail로 받은 문의와 회신</dt>
 <dd><a href="https://policies.google.com/terms?hl=ko&amp;gl=KR" rel="noreferrer">Google 약관</a>과 <a href="https://policies.google.com/privacy?hl=ko" rel="noreferrer">개인정보처리방침</a>에 따르면 거주 국가 밖의 서버에서도 처리할 수 있습니다. 이용자가 직접 보내는 메일 외에 운영자의 문의 보관과 답장에도 개인 Gmail을 사용합니다. 메일별 처리·보관 국가는 확인되지 않았습니다. 운영자는 <a href="#mail-retention">문의 완료 후 30일 기준</a>으로 사본까지 정리합니다. <a href="https://policies.google.com/technologies/retention?hl=ko" rel="noreferrer">Google의 일반적인 삭제 절차</a>는 삭제 시점부터 약 2개월이 걸리며 암호화된 백업에 최대 6개월간 남을 수 있습니다. 개별 메일의 최종 삭제 시점은 달라질 수 있습니다. <a href="https://support.google.com/policies/answer/9581826?hl=ko" rel="noreferrer">Google 개인정보 보호 고객센터</a></dd>
 </dl>
@@ -303,13 +305,22 @@ h1{letter-spacing:-.045em}
 <p>비밀번호, 인증번호, 주민등록번호, 건강 정보, 카드·계좌 등 금융정보, 상세 주소와 다른 사람의 개인정보를 질문·메모·가입 답변·모집 글·인증 자료에 적지 마세요. 잘못 제출했다면 원본과 사본이 있는 위치를 알려 삭제를 요청해 주세요.</p>
 </section>
 
-<section id="website"><h2>12. 정책 페이지 방문 정보</h2>
-<p>이용약관과 개인정보 처리방침은 로그인 없이 읽을 수 있습니다. 두 문서의 코드에는 입력 폼, 광고, 방문 분석 스크립트, 외부 글꼴·이미지, 쿠키나 브라우저 저장소를 사용하는 기능이 없습니다. 외부 링크로 이동하면 해당 사이트의 정책이 적용됩니다.</p>
-<p>이 페이지는 GitHub Pages에서 제공합니다. GitHub는 보안 목적으로 방문자의 IP 주소를 기록하고 저장합니다. 페이지에 봇 데이터베이스나 이용자의 대화를 올리지 않습니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages의 방문 정보 안내</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 개인정보처리방침</a></p>
+<section id="website"><h2>12. 웹 서비스 방문 정보</h2>
+<h3>공식 문서와 기존 GitHub 주소</h3>
+<p>사용 안내서, 이용약관과 개인정보 처리방침은 Discord에 로그인하지 않고 읽을 수 있습니다. 문서 자체에는 광고, 방문 분석 도구, 외부 글꼴·이미지나 개인 정보를 제출하는 양식이 없습니다. 안내서 검색은 브라우저 안에서 처리합니다. 문서에 봇 데이터베이스나 이용자의 대화는 포함하지 않습니다.</p>
+<p><strong>docs.bylnade.com</strong>의 문서는 Cloudflare Pages에서 제공합니다. 뉴스와 대시보드도 Cloudflare를 통해 연결합니다. Cloudflare는 페이지 전달, 네트워크 운영과 보안을 위해 IP 주소, 요청 주소, 기기·브라우저 정보와 통신 경로 등의 정보를 처리할 수 있습니다. <a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare 개인정보 처리방침</a></p>
+<p>기존 <strong>lnade000.github.io</strong> 주소의 문서는 GitHub Pages에서 제공합니다. GitHub는 보안 목적으로 방문자의 IP 주소를 기록하고 저장합니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages의 방문 정보 안내</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 개인정보 처리방침</a></p>
+<h3>게임 소식</h3>
+<p><strong>news.bylnade.com</strong>에서는 로그인 없이 소식을 볼 수 있습니다. 목록을 조회할 때 검색어와 필터를 뉴스 서버로 보냅니다. 저장한 소식의 식별자는 이 브라우저에 최대 60개까지 남고, 저장함을 열 때 목록을 불러오기 위해 서버로 전송됩니다. 저장을 해제하거나 브라우저에서 이 사이트의 데이터를 지우면 삭제할 수 있습니다. 검색어에 개인정보를 입력하지 마세요.</p>
+<p>기사 이미지와 게임 아이콘을 불러올 때 해당 이미지 제공처가 IP 주소 등 접속 정보를 받을 수 있습니다. 원문 등 외부 링크를 열면 해당 사이트의 정책이 적용됩니다.</p>
+<h3>봇 관리 대시보드</h3>
+<p><strong>bot.bylnade.com</strong>은 현재 운영자 전용입니다. Discord 로그인 시 계정 식별자, 참여 서버 목록과 권한을 확인해 접근을 제한합니다. 로그인 확인용 쿠키는 최대 5분, 세션 쿠키는 최대 2시간 유효합니다. 인증용 접근 토큰은 서버 메모리에서 사용합니다. 로그아웃하거나 30분간 사용하지 않거나 로그인 후 최대 2시간이 지나면 해당 세션을 사용할 수 없습니다.</p>
+<p>서버 운영에 필요한 설정과 회원 기록은 권한 확인 후 조회하거나 변경할 수 있습니다. 변경 내역은 작업 확인을 위해 서버별로 최근 100건까지 남깁니다. 회원 기록의 보관·삭제 기준은 <a href="#retention">5절</a>을 참고하세요. <a href="https://discord.com/privacy" rel="noreferrer">Discord 개인정보 처리방침</a></p>
 </section>
 
 <section id="changes"><h2>13. 변경 안내와 참고 자료</h2>
-<p>이 방침은 2026년 12월 15일부터 시행합니다. 내용을 변경할 때에는 변경 사항과 적용일을 이 페이지에 안내하고, 법령상 별도 동의가 필요한 경우에는 해당 절차를 거칩니다.</p>
+<p>2026년 12월 17일 개정으로 문서 제공처와 웹 서비스의 접속 정보, 뉴스 저장함, 대시보드 로그인 및 작업 기록에 관한 설명을 추가했습니다. <a href="https://github.com/LNade000/heyel-policies/blob/d42fcc75c415ba5d35d0a4e12f5341f6ffb4a3a6/privacy.html" rel="noreferrer">이전 방침 1.0 원문 (2026년 12월 15일 시행)</a></p>
+<p>이 방침은 2026년 12월 17일부터 시행합니다. 내용을 변경할 때에는 변경 사항과 적용일을 이 페이지에 안내하고, 법령상 별도 동의가 필요한 경우에는 해당 절차를 거칩니다.</p>
 <p>서버에서 <code>/개인정보 처리방침</code>과 <code>/이용약관</code>으로도 두 문서의 주소를 확인할 수 있습니다.</p>
 <div class="sources"><h3>작성 시 참고한 공식 자료</h3><ul>
 <li><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS217&amp;mCode=D010030000&amp;nttId=12018" rel="noreferrer">개인정보보호위원회 「개인정보 처리방침 작성지침」 2026.4. 개정</a> — 기본 원칙, 항목·보유·파기·국외 이전, 생성형 AI 부록 참고</li>
@@ -321,6 +332,6 @@ h1{letter-spacing:-.045em}
 </ul></div>
 </section>
 </main>
-<footer>HEYEL · 개인정보 처리방침 · 2026년 12월 15일 시행　<a href="#main">맨 위로</a></footer>
+<footer>HEYEL · 개인정보 처리방침 · 2026년 12월 17일 시행　<a href="#main">맨 위로</a></footer>
 </body>
 </html>
