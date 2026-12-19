@@ -70,7 +70,7 @@ h1{letter-spacing:-.045em}
 <main id="main">
 <h1>개인정보 처리방침</h1>
 <p>HEYEL이 처리하는 정보와 보관 기간, 내 정보를 확인하거나 삭제하는 방법을 안내합니다.</p>
-<p class="meta"><span class="badge">버전 1.3</span> 시행일 <time datetime="2026-12-19">2026년 12월 19일</time></p>
+<p class="meta"><span class="badge">버전 1.4</span> 시행일 <time datetime="2026-12-19">2026년 12월 19일</time></p>
 
 <div class="facts" aria-label="먼저 알아둘 사항">
 <div><strong><a href="#rights">이 서버에 저장된 내 정보</a></strong><code>/개인정보 조회</code>로 기록 종류와 건수, 허용한 알림을 확인하세요. <a href="#preferences">공개와 알림은 직접 선택</a>합니다.</div>
@@ -103,7 +103,7 @@ h1{letter-spacing:-.045em}
 <p>새 신청서에는 계정 이름과 멘션 값을 별도 항목으로 저장하지 않습니다. 화면에 회원을 표시할 때 계정 ID로 멘션을 만듭니다. 이전 양식의 신청서에는 당시 계정 이름과 멘션 값이 남아 있을 수 있습니다. 봇이 가입 완료 역할 부여를 확인한 때부터 30일간 보관합니다. 처리일이 없는 과거 신청서는 개별 확인이 필요합니다. 그전에 퇴장하거나 삭제를 요청하면 <a href="#delete">9절</a>에 따라 정리합니다.</p>
 <h3 id="preferences">공개와 개인 메시지는 직접 선택합니다</h3>
 <p><strong>모두 기본으로 꺼져 있습니다.</strong> 입장 인사는 <code>/개인정보 입장인사</code>에서 본인이 확인할 때 한 번 게시합니다. 퇴장 안내, 출석 순위, 당첨 발표, 미션 반려 개인 메시지는 <code>/개인정보 알림설정</code>에서 항목을 하나씩 선택해 허용하거나 철회할 수 있습니다. 허용한 항목은 <code>/개인정보 조회</code>에 표시됩니다.</p>
-<p>게임 소식의 마감 개인 메시지는 뉴스 기능이 켜진 서버에서 회원 본인이 <code>/마감알림</code>으로 게임, 소식 종류와 알림 시점을 선택하고 저장할 때 신청됩니다. 선택한 시점은 해당 서버의 본인 구독에만 적용되며 언제든지 변경할 수 있습니다. 같은 명령으로 항목별 또는 전체 구독을 해지할 수 있습니다. 대시보드에서도 접속이 허용된 운영자 본인의 구독만 관리할 수 있습니다.</p>
+<p>게임 소식의 시작·마감 개인 메시지는 뉴스 기능이 켜진 서버에서 회원 본인이 <code>/시작알림</code> 또는 <code>/마감알림</code>으로 게임, 소식 종류와 알림 시점을 선택하고 저장할 때 신청됩니다. 선택한 시점은 해당 서버의 본인 구독에만 적용되며 언제든지 변경할 수 있습니다. 시작과 마감은 따로 신청하며 해당 명령으로 각각 항목별 또는 전체 구독을 해지할 수 있습니다. 대시보드에서도 접속이 허용된 운영자 본인의 구독만 관리할 수 있습니다.</p>
 <p>공개·수신을 거절해도 가입, 출석, 보상에 불이익이 없습니다. 철회하면 이후 전송을 중단합니다. 이미 올라간 글과 개인 메시지는 별도로 삭제를 요청할 수 있습니다. <a href="#visibility">다른 사람이 볼 수 있는 항목</a>을 확인해 주세요.</p>
 <h3>기능별 처리 목적과 법적 근거</h3>
 <p><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029334879" rel="noreferrer">개인정보 보호법 제15~17조</a> 및 <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033215029" rel="noreferrer">제22조</a>에 따라 동의를 받는 항목과 다른 근거로 처리하는 항목을 구분합니다. 기능별로 저장하는 정보는 <a href="#stored">3절</a>, 보관 기간은 <a href="#retention">5절</a>에서 확인할 수 있습니다.</p>
@@ -127,7 +127,7 @@ h1{letter-spacing:-.045em}
 <tr><th scope="row">서버 설정·패널</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>서버·채널·역할·패널 메시지 ID, 기능 설정, 운영진 역할, 가입 질문, 관리자 안내 문구</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>서버별 기능 운영, 접근 권한 확인, 패널 복원</td></tr>
 <tr><th scope="row">규칙·가입 신청</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>규칙 확인 회원 ID, 신청자 ID·표시명·닉네임(과거 양식에는 계정 이름과 멘션 값 포함), 질문·답변, 필수·선택 동의 여부, 안내 버전과 동의·제출·수정·처리 시각, 알림 위치</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>규칙 확인, 신청 검토, 가입 역할 부여와 문의 처리</td></tr>
 <tr><th scope="row">입퇴장·음성 채널</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>입퇴장 안내 대상 회원 ID, 안내 채널·메시지 ID와 전송 시각, 봇이 만든 임시 음성 채널 ID</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>안내 사본을 찾아 정리하고 비어 있는 임시 채널 삭제</td></tr>
-<tr><th scope="row">마감 알림</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>서버·계정 ID, 선택한 게임·소식 종류·알림 시점과 신청 시각, 일정 식별값·마감 시각·발송 상태</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>신청한 일정의 개인 메시지 발송, 수신 설정 확인과 중복 발송 방지</td></tr>
+<tr><th scope="row">시작·마감 알림</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>서버·계정 ID, 선택한 게임·소식 종류·알림 시점과 신청 시각, 일정 식별값·발송 상태·발송 기록 정리 시각</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>신청한 일정의 개인 메시지 발송, 수신 설정 확인과 중복 발송 방지</td></tr>
 <tr><th scope="row">공개·알림 선택</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>서버·계정 ID, 허용한 항목과 시각</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>퇴장 안내, 순위 공개, 당첨 발표와 미션 반려 개인 메시지의 허용 여부 확인</td></tr>
 <tr><th scope="row">출석·미션·포인트</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>계정 ID·이름·표시명, 출석일과 연속 기록, 월별 달성일, 포인트 잔액·변동 내역, 추첨권, 인증 문구·링크, 처리 결과·사유, 담당자 ID·표시명과 시각, 검수 메시지 위치</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>출석 보상 산정, 인증 확인, 지급·차감 및 오류 정정</td></tr>
 <tr><th scope="row">상점</th><td><span aria-hidden="true" class="cell-title">저장하는 정보</span>상품과 재고, 주문 번호, 구매자 ID·표시명, 상품·수량·가격·구매 시 잔액, 주문 상태·시각, 완료·환급 담당자 ID와 사유, 알림 위치</td><td><span aria-hidden="true" class="cell-title">사용 목적</span>주문 확인, 상품 전달, 취소·환급, 중복 처리 방지</td></tr>
@@ -175,7 +175,7 @@ h1{letter-spacing:-.045em}
 <tr><th scope="row">가입 신청서</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>봇이 가입 완료 역할 추가를 확인한 시점부터 <strong>30일</strong></td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>답변과 동의 내역을 함께 정리합니다. 심사 중이거나 처리일이 없는 기록은 담당자가 확인합니다. 퇴장이나 삭제 요청이 먼저면 해당 신청서를 지웁니다.</td></tr>
 <tr><th scope="row">미션 인증</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>승인·반려 후 <strong>30일</strong></td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>인증 내용과 검수 세부 기록을 지웁니다. 미검수 건은 보존하고, 승인 일자와 지급 내역은 월별 기준을 적용합니다.</td></tr>
 <tr><th scope="row">입퇴장 안내</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>전송 후 <strong>30일</strong></td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>기록한 위치를 이용해 봇이 보낸 안내와 첨부를 정리합니다. 퇴장이나 본인 삭제 요청 시에는 그때까지의 안내를 먼저 정리 대기 목록에 넣습니다. 퇴장 후 새로 보낸 안내에는 전송일 기준을 적용합니다.</td></tr>
-<tr><th scope="row">마감 알림</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>구독은 항목별 해지, 퇴장 감지 또는 본인 삭제 요청까지</td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>해당 구독과 발송 상태를 함께 지웁니다. 특정 알림 시점만 해제하면 그 시점에 해당하는 설정과 발송 상태만 지웁니다. 구독을 유지해도 중복 방지용 일정 식별값·마감 시각·발송 상태는 해당 일정 마감 후 봇이 다음 점검을 할 때 지웁니다. 이미 받은 개인 메시지는 자동으로 회수되지 않습니다.</td></tr>
+<tr><th scope="row">시작·마감 알림</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>구독은 항목별 해지, 퇴장 감지 또는 본인 삭제 요청까지</td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>해당 구독과 발송 상태를 함께 지웁니다. 특정 알림 시점만 해제하면 그 시점에 해당하는 설정과 발송 상태만 지웁니다. 구독을 유지한 경우에도 중복 방지용 발송 기록은 시작 알림의 경우 시작 후 5분이 지나면, 마감 알림의 경우 마감 시각이 지나면 봇이 다음 점검 때 지웁니다. 시작 후 5분 안에 일정이 종료되는 경우에는 종료 시각부터 정리합니다. 이미 받은 개인 메시지는 자동으로 회수되지 않습니다.</td></tr>
 <tr><th scope="row">공개·알림 설정</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>항목별 철회, 퇴장 감지 또는 본인 삭제 요청까지</td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>허용 기록을 지웁니다. 퇴장 안내는 퇴장 직전 설정을 따릅니다. 이미 보낸 메시지는 종류별 정리 기준을 따릅니다.</td></tr>
 <tr><th scope="row">파티 모집</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>마감 후 <strong>30일</strong></td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>모집 내용과 참가 내역을 정리합니다. 마감일이 누락된 과거 글은 마감 상태를 처음 확인한 날부터 계산합니다.</td></tr>
 <tr><th scope="row">상점 주문</th><td><span aria-hidden="true" class="cell-title">보관 기준</span>전달 완료·환급 후 <strong>90일</strong></td><td><span aria-hidden="true" class="cell-title">정리 방법과 예외</span>완료 또는 환급 상태의 주문만 정리합니다. 미처리 주문과 처리일을 확인할 수 없는 건은 자동으로 삭제하지 않습니다.</td></tr>
@@ -322,6 +322,7 @@ h1{letter-spacing:-.045em}
 </section>
 
 <section id="changes"><h2>13. 변경 안내와 참고 자료</h2>
+<p>2026년 12월 19일 버전 1.4에서 게임 소식 시작 알림의 신청·해지와 발송 기록 정리 기준을 추가했습니다. <a href="https://github.com/LNade000/heyel-policies/blob/0ff5238012354d8f7865def7cf21f2bfdecf5b60/privacy.html" rel="noreferrer">이전 방침 1.3 원문 (2026년 12월 19일 시행)</a></p>
 <p>2026년 12월 19일 버전 1.3에서 마감 알림 시점 선택과 해당 설정의 삭제 방법을 추가했습니다. <a href="https://github.com/LNade000/heyel-policies/blob/9221b433fa57217d0e282c47d97524381d4fa7eb/privacy.html" rel="noreferrer">이전 방침 1.2 원문 (2026년 12월 19일 시행)</a></p>
 <p>2026년 12월 19일 개정으로 마감 알림의 신청·해지 방법, 처리 항목과 목적, 삭제 시점을 추가했습니다. <a href="https://github.com/LNade000/heyel-policies/blob/2322d018aeabde0992f4e41e1b6cf9b93e3c4466/privacy.html" rel="noreferrer">이전 방침 1.1 원문 (2026년 12월 17일 시행)</a></p>
 <p>2026년 12월 17일 개정으로 문서 제공처와 웹 서비스의 접속 정보, 뉴스 저장함, 대시보드 로그인 및 작업 기록에 관한 설명을 추가했습니다. <a href="https://github.com/LNade000/heyel-policies/blob/d42fcc75c415ba5d35d0a4e12f5341f6ffb4a3a6/privacy.html" rel="noreferrer">이전 방침 1.0 원문 (2026년 12월 15일 시행)</a></p>
